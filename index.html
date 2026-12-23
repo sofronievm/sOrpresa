@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Супер оферта</title>
-<meta name="claude:search" content="A tap-through animated greeting card in Bulgarian, styled like a 90s teleshopping advert in loud pixel art. A grumpy orange and white cat and a happy tan dog present, noisy work apps pop up with notification sounds, then come a flashing sewing class voucher and a joke small-print disclaimer. Each tap moves to the next scene.">
+<meta name="claude:search" content="A tap-through animated greeting card in Bulgarian, styled like a 90s teleshopping advert in loud pixel art. A grumpy orange and white cat and a happy tan dog present, noisy work apps pop up with notification sounds, then a three-level sewing and knitting mini game starts, and the prize is a flashing sewing class voucher and a joke small-print disclaimer. Each tap moves to the next scene.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <style>
@@ -24,6 +24,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 #say i{font-style:normal;visibility:hidden}
 #name{position:absolute;left:0;right:0;text-align:center;font:calc(var(--u)*9)/1.3 var(--big);color:#fff;text-shadow:var(--u) var(--u) 0 #12006b,calc(var(--u)*-1) 0 0 #12006b,0 calc(var(--u)*-1) 0 #12006b,var(--u) 0 0 #12006b,0 var(--u) 0 #12006b}
 #badge{position:absolute;padding:calc(var(--u)*4);background:#e6001f;border:calc(var(--u)*2) solid #fff;color:#fff;font:calc(var(--u)*9)/1 var(--big)}
+#pick{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*30);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*4)}
+#pick button{aspect-ratio:1;padding:0;border:calc(var(--u)*2) solid #12006b;background:#fff;box-shadow:calc(var(--u)*2) calc(var(--u)*2) 0 #12006b;cursor:pointer}
+#pick canvas{position:static;display:block}
+#pick button:focus-visible{outline:3px solid #e6001f;outline-offset:2px}
 #promo{position:absolute;display:grid;place-items:center;text-align:center;width:calc(var(--u)*44);height:calc(var(--u)*44);background:#e6001f;color:#ffee00;font:calc(var(--u)*5.6)/1.35 var(--big);left:calc(var(--u)*2);transform:rotate(-12deg);clip-path:polygon(50% 0,61% 14%,78% 6%,80% 24%,98% 27%,90% 44%,100% 58%,85% 67%,86% 86%,68% 84%,56% 100%,43% 87%,25% 95%,21% 77%,3% 73%,11% 56%,0 42%,16% 33%,15% 14%,34% 16%)}
 #next{position:absolute;left:0;right:0;bottom:calc(var(--u)*17);min-height:0;height:calc(var(--u)*16);border:0;background:#12006b;color:#fff;font:calc(var(--u)*7)/1 var(--big);cursor:pointer}
 #next:focus-visible,#mute:focus-visible{outline:3px solid #0ff;outline-offset:-3px}
@@ -52,6 +56,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
   <div id="badge" hidden></div>
   <div id="name" hidden></div>
   <div id="promo" hidden>САМО<br>ДНЕС!</div>
+  <div id="pick" hidden></div>
   <section id="v" hidden>
     <h1 class="jump"><span>личен</span>КУРс</h1>
     <p id="vt"></p>
@@ -71,6 +76,14 @@ const SCENES = [
   {id:'app',  app:'outlook', who:'dog', bg:['#ff5ac8','#ff2a9d'], name:'MS Outlook',       text:ALARM},
   {id:'app',  app:'ring',    who:'cat', bg:['#00e0ff','#00b4f0'], name:'RingCentral',      text:ALARM},
   {id:'me',   bg:['#ff8ad0','#ff66bd'], text:'За твое щастие оплешивяващият ти годеник от време на време те слуша и знае, че искаш да си ползваш ръцете, без да гледаш екрани\u00a0:)'},
+  {id:'hero', bg:['#a020ff','#7a00e0'], text:'Но първо – игра! Ти си Главната шивачка. Мини 3 нива и голямата награда е твоя!'},
+  {id:'game', lvl:1, bg:['#ffb3d9','#ff9ccd'], text:'НИВО 1: Котето открадна преждата! Хвани 8 кълбета, за да му изплетеш шал.', hint:'<< Мести кошницата >>',
+    won:'Шалът е готов! Котето е във възторг. Да, точно така изглежда, когато е във възторг.'},
+  {id:'game', lvl:2, bg:['#8fe8ff','#6fdcff'], text:'НИВО 2: Кучето скъса палтото си от радост! Натисни екрана, когато иглата е в зеленото. Трябват 6 бода.', hint:'Натисни в зеленото!',
+    won:'Зашито! Кучето обещава, че няма да се повтори. (Ще се повтори.)'},
+  {id:'game', lvl:3, bg:['#ffe66b','#ffd93b'], text:'НИВО 3: Годеникът пак няма какво да облече! Ти си дизайнерът – измисли му нова визия.', hint:['Избери цвят','Избери десен','Нещо за главата'],
+    won:'Шедьовър! Годеникът е готов за Седмицата на модата. Или поне за до магазина.'},
+  {id:'win',  bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'ПОБЕДА! Ти си шампион по шиене, плетене и търпение. А сега – голямата награда!'},
   {id:'gift', bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'За такава хубава девойка – малко практика по шев и кройка!'},
   {id:'fine', bg:['#00c2b8','#00a89f'], text:'За повече информация обърнете се към годеника си. Вече му казахте „да“, така че няма връщанки. Ако не искате да звънкате по телефони, може и той да звънне вместо вас. Стандартните гушки и целувки се приемат като заплащане за тази допълнителна услуга.'}
 ];
@@ -79,8 +92,8 @@ const TICKER = 'САМО ДНЕС! *** НЕ СЕ ПРОДАВА В МАГАЗИ�
 
 const $ = i => document.getElementById(i), W = 180;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cv = $('c'), g = cv.getContext('2d');
-let H = 320, n = 0, t0 = 0, typed = 0, bgImg, ang, rad;
+const cv = $('c'); let g = cv.getContext('2d');
+let H = 320, n = 0, t0 = 0, typed = 0, line = '', phase = '', bgImg, ang, rad;
 $('tk').textContent = TICKER + TICKER;
 
 /* ---------- pixel drawing: no anti-aliasing ---------- */
@@ -191,10 +204,10 @@ function dog(x, y, t, talk){                 // x centre, y floor
   E(x,hy+12,7,5,'#0a0606'); R(x-4,hy+9,5,2,'#a39a98');
 }
 // the fiance: high hairline, wispy top, thick worried brows, stubble, green jumper, hand to his ear
-function man(x, y, t, talk){                 // x centre, y floor
-  const k='#241510', s='#ebb08a', d='#c8835f', l='#f8cba8', h='#35241b', st='#cf9673', gr='#12563f', gd='#0a3a2b', gl='#1f7759';
+function man(x, y, t, talk, look){                 // x centre, y floor
+  const k='#241510', s='#ebb08a', d='#c8835f', l='#f8cba8', h='#35241b', st='#cf9673', gr=look?.c||'#12563f', gd=look?.c?mix(gr,.7):'#0a3a2b', gl=look?.c?mix(gr,1.25):'#1f7759';
   const b=calm?0:Math.round(Math.sin(t*2)), cy=y-74+b;
-  B(x-53,y-28,106,70,24,k); B(x-51,y-26,102,70,22,gr); for(const q of [-1,1]) L(x+q*33,y-6,x+q*31,y+4,gd,2); for(let i=0;i<5;i++) L(x-30+i*4,y-18+i*3,x-22+i*4,y-16+i*3,gl);
+  B(x-53,y-28,106,70,24,k); look?.p ? BP(x-51,y-26,102,70,22,look.p(gr)) : B(x-51,y-26,102,70,22,gr); for(const q of [-1,1]) L(x+q*33,y-6,x+q*31,y+4,gd,2); for(let i=0;i<5;i++) L(x-30+i*4,y-18+i*3,x-22+i*4,y-16+i*3,gl);
   R(x-15,cy+26,30,26,k); R(x-13,cy+26,26,26,d);
   B(x-20,y-38,40,17,5,k); B(x-18,y-36,36,14,4,gr); for(let i=0;i<9;i++) R(x-15+i*4,y-34,1,10,gd);
   for(const q of [-1,1]){ E(x+q*30,cy+7,7,10,k); E(x+q*30,cy+7,5,8,s); E(x+q*31,cy+8,2,4,d); }
@@ -214,17 +227,77 @@ function man(x, y, t, talk){                 // x centre, y floor
   F(x,cy+23,13,3,(a,c)=>(a+c)&1||0?'#94654c':0);   // moustache
   if(talk&&Math.floor(t*8)%2){ E(x,cy+28,8,4,k); R(x-6,cy+25,13,2,'#fff'); E(x,cy+30,4,1,'#d9626a'); }
   else { L(x-12,cy+25,x-6,cy+29,k); L(x-6,cy+29,x+6,cy+29,k); L(x+6,cy+29,x+12,cy+25,k); R(x-5,cy+30,11,2,'#d9786c'); R(x-14,cy+23,2,3,d); R(x+13,cy+23,2,3,d); }
+  if(look?.h) look.h(x,cy-25,gr);
   const hx=x+42, hh=cy+10+(calm?0:Math.round(Math.sin(t*4)));        // hand cupped to the ear
-  P([[x+38,y+12],[x+60,y+12],[hx+9,hh+12],[hx-5,hh+12]],k); P([[x+40,y+12],[x+58,y+12],[hx+7,hh+14],[hx-3,hh+14]],gr); B(hx-6,hh+9,17,7,2,k); R(hx-4,hh+11,13,3,gl);
+  P([[x+38,y+46],[x+60,y+46],[hx+9,hh+12],[hx-5,hh+12]],k); P([[x+40,y+46],[x+58,y+46],[hx+7,hh+14],[hx-3,hh+14]],gr); B(hx-6,hh+9,17,7,2,k); R(hx-4,hh+11,13,3,gl);
   B(hx-7,hh-13,16,25,6,k); B(hx-5,hh-11,12,21,5,s); for(let i=0;i<3;i++) R(hx-1,hh-6+i*5,8,1,d); E(hx-6,hh+6,3,5,k); E(hx-6,hh+6,1,3,s);
   for(let i=0;i<3;i++) if(calm||Math.floor(t*4)%4>i){ const w=x+60+i*7, z=4+i*4; L(w,cy+4-z,w+3,cy+4,'#fff',2); L(w+3,cy+4,w,cy+4+z,'#fff',2); }
-  const p=t%2; if(p<.8) spark(x-12,cy-24,p<.2||p>.6?3:7);
+  const p=t%2; if(p<.8&&!look?.h) spark(x-12,cy-24,p<.2||p>.6?3:7);
 }
 function sewing(x,y,t){                        // sewing machine, 74 x 50
   const c='#ff2a9d', k='#12006b', up=calm?0:Math.floor(t*6)%2*3;
   B(x-2,y+38,78,12,3,k); B(x,y+40,74,8,2,'#ffee00'); B(x+48,y+2,24,40,5,k); B(x+50,y+4,20,37,4,c); B(x+4,y+2,62,19,6,k); B(x+6,y+4,60,15,5,c);
   R(x+12,y+19,8,9,k); R(x+15,y+26+up,2,10,'#fff'); R(x+10,y+36,12,2,k); E(x+72,y+15,5,9,k); E(x+73,y+15,3,6,'#00e0ff'); R(x+34,y-6,9,9,'#1fe000'); R(x+33,y-7,11,2,k); L(x+38,y-3,x+16,y+4,'#1fe000'); E(x+60,y+14,3,3,'#ffee00');
 }
+
+// ---- the heroine: dark fringe and ponytail, coral eyeshadow, teal earring, patchwork blazer ----
+const HR='#3a2219', HL='#5e3b2a', SK='#f8cfb6', SD='#e3a78c', LIP='#d8415a', INK='#241510';
+const patch = (a,c) => { const p=(a+c*.45+900)/9, q=(c-a*.35+900)/11, i=Math.floor(p), j=Math.floor(q);
+  if (p-i<.14||q-j<.12) return '#6b3fa8'; return ['#fff6e6','#f2609a','#f6c445','#fff6e6','#2fb5b0','#ff9cc0','#8e63c9'][(i*3+j*5+i*j)%7]; };
+const BP = (x,y,w,h,r,f) => { for(let i=0;i<h;i++){ const d=Math.min(i,h-1-i), k=d<r?Math.round(r-Math.sqrt(r*r-(r-d-.5)**2)):0; for(let a=k;a<w-k;a++) R(x+a,y+i,1,1,f(a,i)); } };
+function her(x, y, t, talk, flowers){        // x centre, y floor
+  const b=calm?0:Math.round(Math.sin(t*2.4)), cy=y-72+b, sw=calm?0:Math.sin(t*2.4)*3;
+  for (const [r,c] of [[13,INK],[11,HR]]) for (let i=0;i<26;i++){ const q=i/25; E(x+22+Math.sin(q*2.3)*24+sw*q,cy-22+q*74,Math.round(r*(1-q*q*.6)),8,c||HR); }
+  for (let i=0;i<20;i++){ const q=i/19; R(x+24+Math.sin(q*2.3)*24+sw*q,cy-16+q*60,2,4,HL); }
+  B(x-49,y-27,98,72,22,INK); BP(x-47,y-25,94,70,20,patch);
+  R(x-11,cy+28,22,28,INK); R(x-9,cy+28,18,26,SD);
+  P([[x-17,y-27],[x+18,y-27],[x,y+14]],INK); P([[x-14,y-27],[x+15,y-27],[x,y+9]],'#fff'); for(let i=0;i<9;i++) R(x-8+i*5%17,y-16+i*2,1,1,'#c9cfe0'); F(x,y-27,9,8,(a,c)=>c>-1?SD:0);
+  E(x,cy-6,33,35,INK); F(x,cy-6,31,33,(a,c)=>(a*2+c+200)%19<2?HL:HR);
+  F(x,cy+5,27,34,(a,c)=>c>12&&Math.abs(a)>28-(c-12)*.62?0:INK);
+  F(x,cy+5,25,32,(a,c)=>c>12&&Math.abs(a)>25.5-(c-12)*.62?0:(a+8)**2/70+(c-2)**2/20<1?'#ffdfca':Math.abs(a)>22-Math.max(0,c-12)*.62?SD:SK);
+  F(x,cy-12,29,24,(a,c)=>c<7-a*a/160-((a+60)%8<2?3:0)?((a+60)%8<2?HL:HR):0);                                     // fringe
+  for (const q of [-1,1]) L(x+q*27,cy-4,x+q*29,cy+26,HR,2);
+  const wink=t%3.1<.15;
+  for (const q of [-1,1]) { const ex=x+q*11, ey=cy+6;
+    F(x+q*17,cy+16,6,4,(a,c)=>(a+c)&1?'#f59a90':0); E(ex+q,ey-3,8,5,'#ee6a62');
+    if (wink) { L(ex-7,ey,ex,ey+3,INK,2); L(ex,ey+3,ex+7,ey,INK,2); continue; }
+    E(ex,ey,7,6,INK); E(ex,ey+1,6,5,'#fff'); E(ex,ey+1,4,5,'#5a3622'); E(ex,ey+1,2,3,'#120804'); R(ex-3,ey-2,3,3,'#fff'); R(ex+2,ey+3,1,1,'#fff');
+    L(ex+q*5,ey-4,ex+q*11,ey-8,INK,2); }
+  R(x-1,cy+15,4,2,SD);
+  const o=talk&&Math.floor(t*8)%2?2:0;
+  F(x,cy+20,10,8+o,(a,c)=>c<0?0:LIP); F(x,cy+21,8,4+o,(a,c)=>c<0?0:'#fff'); L(x-11,cy+19,x-10,cy+20,LIP,2); L(x+10,cy+20,x+11,cy+19,LIP,2);
+  R(x+27,cy+17,2,3,'#c9cfe0'); E(x+28,cy+23,2,3,'#0f8f8b'); E(x+28,cy+23,1,2,'#3fe0d8');
+  if (flowers) { P([[x-26,y-4],[x+26,y-4],[x+7,y+44],[x-7,y+44]],INK); P([[x-23,y-3],[x+23,y-3],[x+5,y+44],[x-5,y+44]],'#4a1c86');
+    for (let i=0;i<12;i++) L(x-30+i*5.5,y-16+i%3*4,x,y+8,'#2f8f3c',2);
+    for (const [a,c] of [[-22,-8],[-8,-14],[8,-13],[22,-8],[-14,0],[2,-3],[16,1]]) { for(const [i,j] of [[-4,0],[4,0],[0,-4],[0,4]]) E(x+a+i,y+c+j,3,3,'#8a2fc4'); E(x+a,y+c,2,2,'#ffee00'); }
+    for (let i=0;i<10;i++) R(x-27+i*6,y-20+i*7%13,2,2,'#fff'); }
+}
+function mini(x, y, t, step, up){            // the same heroine, whole and small: 34 x 64
+  const b=calm?0:Math.round(Math.abs(Math.sin(t*(step?12:3)))*(step?2:1)), cy=y-47-b, l=step?Math.round(Math.sin(t*12)*2):0;
+  for (const [r,c] of [[5,INK],[4,HR]]) for (let i=0;i<13;i++) E(x+10+Math.sin(i/5)*6,cy-6+i*2,r-(i>9),3,c);
+  for (const q of [-1,1]) { const z=q*l; R(x+q*5-4,y-17,8,16+Math.min(0,z),INK); R(x+q*5-3,y-17,6,14+Math.min(0,z),'#fff'); R(x+q*5-4+(q>0?0:-2),y-4+Math.min(0,z),10,4,'#6b3fa8'); }
+  for (let i=0;i<23;i++) { const w=9+Math.round(i*.28); R(x-w-1,y-36-b+i,2*w+3,1,INK); for(let a=-w;a<=w;a++) if(i>0&&i<22) R(x+a,y-36-b+i,1,1,patch(a*1.6,i*1.6)); }
+  P([[x-5,y-35-b],[x+6,y-35-b],[x,y-23-b]],'#fff'); R(x-2,y-37-b,5,4,SD);
+  E(x,cy,14,14,INK); E(x,cy,12,12,HR); F(x,cy+3,10,10,()=>SK); F(x,cy,12,12,(a,c)=>c<-1-((a+30)%5<1?1:0)?((a+30)%5<1?HL:HR):0);
+  for (const q of [-1,1]) { R(x+q*5-2,cy,4,1,'#ee6a62'); R(x+q*5-1,cy+1,3,4,INK); R(x+q*5-1,cy+1,1,1,'#fff'); R(x+q*8-1,cy+6,2,2,'#f59a90'); }
+  R(x-4,cy+7,9,1,LIP); R(x-3,cy+8,7,2,'#fff'); R(x-2,cy+10,5,1,LIP); R(x+11,cy+7,2,3,'#19c3bd');
+  for (const q of [-1,1]) if(up) { L(x+q*10,y-32-b,x+q*17,y-44-b,INK,5); L(x+q*10+1,y-31-b,x+q*17+1,y-43-b,'#f2609a',3); E(x+q*17+2,y-46-b,2,2,SK); }
+}
+const YC=['#ff2a4d','#2f7bff','#1fc24a','#ffb400','#b04cff'];
+function yarn(x,y,r,c,a=0){ E(x,y,r+1,r+1,'#12006b'); F(x,y,r,r,(i,j)=>{ const u=i*Math.cos(a)+j*Math.sin(a), v=j*Math.cos(a)-i*Math.sin(a); return (u>0?(Math.floor(u+v*v*.08+90)%4===0):(Math.floor(v+u*u*.08+90)%4===0))?'#ffffff':c; }); }
+function basket(x,y){ B(x-21,y,43,20,6,'#12006b'); for(let j=0;j<16;j++) for(let i=0;i<39-Math.floor(j/4)*2;i++) R(x-19+Math.floor(j/4)+i,y+2+j,1,1,((i>>2)+(j>>2))&1?'#c98a3c':'#f0b860'); B(x-23,y-3,47,7,3,'#12006b'); R(x-21,y-1,43,3,'#ffd98a'); }
+function scarf(x,y){ for(const [a,b,w,h] of [[-36,0,73,14],[10,8,16,40]]) { B(x+a-2,y+b-2,w+4,h+4,4,'#12006b'); for(let i=0;i<(w>h?w:h);i+=6) w>h?R(x+a+i,y+b,Math.min(6,w-i),h,YC[(i/6)%5]):R(x+a,y+b+i,w,Math.min(6,h-i),YC[(i/6+2)%5]); } for(let i=0;i<4;i++) R(x+11+i*4,y+50,2,6,YC[i]); }
+function coatOn(x,y,fixed){ F(x,y-32,41,34,(a,c)=>c>20||c<-26?0:Math.abs(a)>38||c>17?'#12006b':((a+80)%16<3&&(c+60)%12<3)?'#ffee00':'#2f7bff'); if(fixed) for(let i=0;i<7;i++){ L(x-27+i*8,y-36,x-22+i*8,y-28,'#fff'); L(x-22+i*8,y-36,x-27+i*8,y-28,'#fff'); } else P([[x-26,y-32],[x-12,y-38],[x,y-33],[x+13,y-39],[x+26,y-32],[x+12,y-26],[x,y-30],[x-13,y-25]],'#12006b'); }
+// what the fiance wears in level 3
+const COL3=[['Червено','#e6001f'],['Синьо','#2456d6'],['Жълто','#ffb800'],['Розово','#ff4fa3']];
+const mix=(c,k)=>{ const v=parseInt(c.slice(1),16),f=s=>Math.max(0,Math.min(255,Math.round((v>>s&255)*k))); return '#'+[16,8,0].map(s=>f(s).toString(16).padStart(2,'0')).join(''); };
+const HS=['01010','11111','11111','01110','00100'];
+const PAT=[['На райета',(c)=>(a,b)=>b%12<5?'#fff':c],['На сърца',(c)=>(a,b)=>{const j=Math.floor(b/9),i=(a+j%2*6)%12,k=b%9;return i<5&&k<5&&HS[k][i]==='1'?'#fff':c;}],['На точки',(c)=>(a,b)=>((a+Math.floor(b/8)%2*5)%10-3)**2+(b%8-3)**2<6?'#fff':c],['Като твоето сако',()=>patch]];
+const HAT=[
+  ['Плетена шапка',(x,y,c)=>{ E(x,y-26,8,8,INK); E(x,y-26,6,6,'#fff'); F(x,y,36,24,(a,b)=>b<1?INK:0); F(x,y,34,22,(a,b)=>b<1?((a+80)%8<2?mix(c,.7):c):0); B(x-37,y-4,75,13,4,INK); for(let i=0;i<71;i++) R(x-35+i,y-2,1,9,i%4<2?'#fff':'#d5dbea'); }],
+  ['Буйна коса',(x,y)=>{ const p=[[-33,24],[33,24],[-36,10],[36,10],[-32,-4],[32,-4],[-23,-15],[23,-15],[-10,-21],[10,-21],[0,-12],[-14,-6],[14,-6],[0,-2]]; for(const [a,b] of p) E(x+a,y+b,13,12,INK); for(const [a,b] of p){ E(x+a,y+b,11,10,'#ffc93a'); E(x+a-3,y+b-3,4,3,'#fff0a0'); } }],
+  ['Корона',(x,y)=>{ P([[x-31,y+6],[x-35,y-25],[x-17,y-9],[x,y-32],[x+17,y-9],[x+36,y-25],[x+32,y+6]],INK); P([[x-28,y+4],[x-32,y-19],[x-16,y-5],[x,y-27],[x+16,y-5],[x+33,y-19],[x+29,y+4]],'#ffd21e'); R(x-28,y-1,57,5,'#f09a00'); for(const [a,c] of [[-18,'#e6001f'],[0,'#2f7bff'],[18,'#1fc24a']]) E(x+a,y+1,3,3,c); }],
+  ['Барета',(x,y,c)=>{ R(x+3,y-27,4,9,INK); F(x+7,y-5,41,17,(a,b)=>b>13?0:INK); F(x+7,y-5,39,15,(a,b)=>b>11?0:a+b*2<-22?mix(c,1.35):c); R(x-30,y+5,60,4,INK); }]];
 
 /* ---------- scenes ---------- */
 function burst(cols, t){
@@ -237,7 +310,7 @@ function draw(now){
   const t=(now-t0)/1000, T=now/1000, s=SCENES[n], floor=H-33;
   burst(s.bg, T);
   if (s.id==='pets') {
-    const talk=typed<s.text.length;
+    const talk=typed<line.length;
     R(0,floor-15,W,60,'#12006b'); R(0,floor-15,W,3,'#ffee00'); for(let i=0;i<W;i+=12) R(i,floor-8,6,3,'#ff00c8');
     if (s.who==='both') { dog(131,floor-3,T,false); cat(46,floor-3,'grumpy',T,talk,false); }
     else { for(let i=0;i<5;i++) heart(14+i*35,floor-60-((T*22+i*41)%110),'#fff',i%2+1); dog(90,floor-3,T,talk); }
@@ -251,10 +324,13 @@ function draw(now){
   }
   if (s.id==='me') {
     for(let i=0;i<9;i++) heart((i*47)%170,floor-((T*26+i*59)%(H-40)),i%2?'#e6001f':'#fff',i%3+1);
-    man(84,floor,T,typed<s.text.length);
+    man(84,floor,T,typed<line.length);
   }
+  if (s.id==='hero') { for(let i=0;i<7;i++) yarn((i*53+20)%170,Math.round(floor-((T*24+i*61)%(H-20))),7+i%3*2,YC[i%5],T+i); her(88,floor-6,T,typed<line.length); }
+  if (s.id==='win') { for (const b of bits) R(b.x+Math.sin(T*2+b.o)*5,calm?b.o%H:(T*b.s+b.o)%H,3,3,b.c); her(88,floor-30,T,typed<line.length,true); }
+  if (s.id==='game') drawGame(s,T,floor);
   if (s.id==='fine') {
-    const done=typed>=s.text.length;
+    const done=typed>=line.length;
     if (done) for (const b of bits) heart(b.x,calm?b.o%H:floor-(T*b.s+b.o)%H,b.c==='#fff'?'#fff':'#e6001f');
     dog(131,floor+46,T,false); cat(46,floor+46,done?'smug':'grumpy',T,!done,false);
   }
@@ -286,8 +362,84 @@ function sound(s){
   if (s.id==='pets'&&s.who==='dog') { bark(0); bark(.24); }
   if (s.id==='app') DING[s.app]();
   if (s.id==='me') [523,659,784,1047].forEach((f,i)=>note(f,i*.1,.3,'triangle',.4));
+  if (s.id==='hero') [392,523,659,784,1047].forEach((f,i)=>note(f,i*.08,.16,'square',.2));
+  if (s.id==='win') [523,523,523,698,880,784,698,784,1047].forEach((f,i)=>note(f,i*.12,i===8?.8:.12,'square',.24));
+  if (s.id==='game') [null,meow,()=>{bark(0);bark(.24);},()=>[523,659,784].forEach((f,i)=>note(f,i*.1,.3,'triangle',.4))][s.lvl]();
   if (s.id==='gift') { [392,523,659,784].forEach((f,i)=>note(f,i*.1,.12,'square',.25)); note(1047,.4,.6,'square',.25); note(1319,.4,.6,'square',.18);
     setTimeout(()=>{ if(SCENES[n].id!=='gift')return; tune(); loop=setInterval(()=>document.hidden||tune(),TUNE.length*140); },1100); }
+}
+
+/* ---------- mini game: nobody can lose, it only takes as long as it takes ---------- */
+let G={}, pressed='';
+const lift = (c,w,h) => { const o=g; g=c.getContext('2d'); w(); g=o; };              // draw into another canvas
+function begin(){
+  phase='play'; last=performance.now(); const s=SCENES[n];
+  G = {x:90, tx:90, got:0, balls:[], next:.3, a:-1.57, miss:0, stab:0, pop:[], pick:[]};
+  $('say').hidden=true; $('tv').style.touchAction='none'; $('next').textContent=s.lvl===3?s.hint[0]:s.hint;
+  if (s.lvl===3) choices();
+  note(523,0,.1); note(784,.1,.2);
+}
+function win(){
+  phase='won'; const s=SCENES[n]; last=performance.now()+450; line=s.won; typed=calm?line.length:0; t0=performance.now();
+  $('pick').hidden=true; $('say').hidden=false; $('tv').style.touchAction=''; $('next').textContent='Натисни екрана >>'; spell(); place();
+  [523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.1,i===5?.5:.11,'square',.22)); if(s.lvl===1) setTimeout(meow,750); if(s.lvl===2) { bark(.8); bark(1.05); }
+}
+function choices(){
+  const k=G.pick.length, c=k?COL3[G.pick[0]][1]:'';
+  $('pick').replaceChildren(...[COL3,PAT,HAT][k].map((o,i)=>{ const b=document.createElement('button'), v=document.createElement('canvas'); b.type='button'; b.ariaLabel=o[0]; b.dataset.i=i;
+    v.width=v.height=k===2?90:34; lift(v,()=>{ if(k===0) R(0,0,34,34,o[1]); if(k===1) BP(0,0,34,34,0,o[1](c)); if(k===2) o[1](45,48,c); }); b.append(v); return b; }));
+  $('pick').hidden=false; $('next').textContent=SCENES[n].hint[k];
+}
+const outfit = () => G.pick&&G.pick.length ? {c:COL3[G.pick[0]][1], p:G.pick.length>1?PAT[G.pick[1]][1]:null, h:G.pick.length>2?HAT[G.pick[2]][1]:null} : null;
+function choose(i){ G.pick.push(i); note(660+G.pick.length*150,0,.1); note(990+G.pick.length*150,.08,.2); G.pop.push({x:108,y:H-120,t:0}); if(G.pick.length===3) win(); else choices(); }
+const SPOT=[48,132,90,66,114,78], reach=()=>11+Math.min(15,G.miss*3), tipX=()=>90+58*Math.sin(G.a);
+function stitch(){
+  if (G.stab>0) return; G.stab=.4;
+  if (Math.abs(tipX()-SPOT[G.got])<=reach()) { G.pop.push({x:SPOT[G.got],y:clothY(),t:0}); G.got++; note(330,0,.05,'square',.3); note(880+G.got*80,.05,.15); if(G.got===6) setTimeout(()=>{ if(phase==='play'&&SCENES[n].lvl===2) win(); },550); }
+  else { G.miss++; note(200,0,.18,'sawtooth',.2,110); }
+}
+const steer = e => { if(phase!=='play') return; const r=$('tv').getBoundingClientRect(); G.tx=Math.max(24,Math.min(156,(e.clientX-r.left)/r.width*W)); };
+const clothY = () => Math.round((34+H-33-112)/2)+10, catX = T => 90+Math.sin(T*.9)*34;
+function step(dt, T){                         // moves the game on by dt seconds
+  const s=SCENES[n], f=H-33; G.pop.forEach(p=>p.t+=dt); G.pop=G.pop.filter(p=>p.t<.6);
+  if (s.lvl===1) {
+    const d=G.tx-G.x, m=230*dt; G.v=Math.abs(d)>2; G.x+=Math.max(-m,Math.min(m,d));
+    if ((G.next-=dt)<0) { G.next=1.05; G.balls.push({x:catX(T)+(G.balls.length%2?16:-16),y:112,c:YC[(G.k=(G.k||0)+1)%5]}); note(500,0,.12,'triangle',.25,260); }
+    for (const b of G.balls) { b.y+=(H*.17+G.got*3)*dt; const by=f-35;
+      if (!b.done && b.y>by-5 && b.y<by+12 && Math.abs(b.x-G.x)<27) { b.done=1; G.got++; G.pop.push({x:b.x,y:by-8,t:0}); note(700+G.got*70,0,.08); note(1050+G.got*70,.07,.14); } }
+    G.balls=G.balls.filter(b=>!b.done&&b.y<f+12); if(G.got>=8) win();
+  }
+  if (s.lvl===2) { if(G.stab>0) G.stab-=dt; else if(G.got<6) G.a+=dt*(1.15+G.got*.05); }
+}
+function drawGame(s, T, floor){
+  const talk=typed<line.length, on=phase==='play', done=phase==='won';
+  R(0,floor-8,W,60,'#12006b'); R(0,floor-8,W,2,'#ff00c8');
+  if (done) for (const b of bits) R(b.x+Math.sin(T*2+b.o)*5,calm?b.o%H:(T*b.s+b.o)%H,3,3,b.c);
+  if (s.lvl===1) {
+    if (!on) { cat(116,floor-3,done?'grumpy':'smug',T,talk,false); if(done) scarf(116,floor-52); else { yarn(158,floor-9,9,YC[1]); yarn(70,floor-6,7,YC[3]); } mini(28,floor-2,T,false,done); return; }
+    const x=Math.round(catX(T));
+    g.save(); g.beginPath(); g.rect(0,24,W,92); g.clip(); cat(x,168,'smug',T,false,false); g.restore();
+    R(0,113,W,16,'#12006b'); R(0,115,W,12,'#c98a3c'); R(0,115,W,2,'#ffd98a'); for(const q of [-1,1]) { E(x+q*16,115,9,6,K); E(x+q*16,115,7,4,WH); }
+    for (let i=0;i<8;i++) i<G.got ? yarn(20+i*20,121,4,YC[i%5]) : (E(20+i*20,121,4,4,'#12006b'),E(20+i*20,121,3,3,'#8a5a20'));
+    for (const b of G.balls) { L(b.x,129,b.x,b.y-8,b.c); yarn(Math.round(b.x),Math.round(b.y),8,b.c,b.y*.06); }
+    const m=Math.round(G.x); mini(m,floor-2,T,G.v); basket(m,floor-31);
+  }
+  if (s.lvl===2) {
+    if (!on) { dog(116,floor-3,T,talk); coatOn(116,floor-3,done); mini(28,floor-2,T,false,done); return; }
+    dog(124,floor+42,T,false); mini(32,floor-2,T,G.stab>0);
+    const y=clothY(), w=reach(), z=SPOT[G.got]; B(12,y-34,156,68,6,'#12006b'); BP(14,y-32,152,64,5,(a,c)=>((a+Math.floor(c/16)%2*12)%24<3&&c%16<3)?'#ffee00':'#2f7bff');
+    P([[28,y],[48,y-6],[68,y-2],[90,y-7],[112,y-1],[134,y-6],[154,y],[132,y+5],[110,y+2],[88,y+7],[66,y+3],[46,y+6]],'#12006b');
+    if (G.got<6) { const c=Math.floor(T*3)%2?'#1fe000':'#7dff5e'; R(z-w,y-30,2*w+1,4,c); R(z-w,y+27,2*w+1,4,c); R(z-w,y-30,3,61,c); R(z+w-2,y-30,3,61,c); }
+    for (let i=0;i<G.got;i++) for (const q of [-1,1]) L(SPOT[i]-6,y-q*9,SPOT[i]+6,y+q*9,'#fff',3);
+    const x=Math.round(tipX()), tip=y-(G.stab>.12?-4:16);
+    L(x,24,x,tip-34,'#ff2a4d',2); P([[x-4,tip-36],[x+5,tip-36],[x+4,tip-12],[x+1,tip+2],[x,tip+2],[x-3,tip-12]],'#12006b'); P([[x-2,tip-34],[x+3,tip-34],[x+2,tip-12],[x+1,tip-1],[x-1,tip-12]],'#eef2ff'); R(x,tip-32,1,7,'#12006b');
+  }
+  if (s.lvl===3) {
+    if (!on) { man(112,floor-(done?26:0),T,talk,done?outfit():null); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,done); return; }
+    man(110,floor-34,T,false,outfit()); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,false);
+    L(37,floor-24,37,floor-12,'#ffee00',3); for(let i=0;i<4;i++) R(37,floor-23+i*3,2,1,'#12006b');
+  }
+  for (const p of G.pop) for (let i=0;i<6;i++) spark(p.x+Math.cos(i*1.05)*p.t*50,p.y+Math.sin(i*1.05)*p.t*50,2,i%2?'#fff':'#ffee00');
 }
 
 /* ---------- flow: one tap, one scene ---------- */
@@ -302,33 +454,43 @@ function place(){
   if (s.id==='gift'){ const a=($('v').offsetTop+$('v').firstElementChild.offsetHeight)/u, b=($('v').offsetTop+$('vt').offsetTop)/u; tight=b-a<150; giftY=Math.round((a+b)/2-(tight?0:14)); }   // short phones: machine beside the logo
 }
 function show(i){
-  n=i; const s=SCENES[n], same=n&&SCENES[n-1].text===s.text; t0=performance.now(); typed=same||calm?s.text.length:0;
-  $('say').hidden=s.id==='gift'; $('say').className=s.id==='app'?'box':s.id==='fine'?'box fine':''; $('say').style.setProperty('--tail',s.who==='both'?'24%':'50%');
+  n=i; const s=SCENES[n], same=n&&SCENES[n-1].text===s.text; t0=performance.now(); line=s.text; phase=s.id==='game'?'intro':''; typed=same||calm?line.length:0;
+  $('say').hidden=s.id==='gift'; $('say').className=s.id==='app'?'box':s.id==='fine'?'box fine':''; $('say').style.setProperty('--tail',s.who==='both'?'24%':s.id==='game'?'60%':'50%');
   $('badge').hidden=s.id!=='app'; $('name').hidden=s.id!=='app'; $('name').textContent=s.name||'';
-  $('promo').hidden=n!==0; $('v').hidden=s.id!=='gift'; if(s.id==='gift') $('vt').textContent=s.text;
-  $('next').textContent=n===SCENES.length-1?'Отначало':'Натисни екрана >>'; spell(); place();
+  $('pick').hidden=true; $('tv').style.touchAction=''; $('promo').hidden=n!==0; $('v').hidden=s.id!=='gift'; if(s.id==='gift') $('vt').textContent=s.text;
+  $('next').textContent=n===SCENES.length-1?'Отначало':phase?'Старт >>':'Натисни екрана >>'; spell(); place();
 }
-function spell(){ const s=SCENES[n], i=document.createElement('i'); i.textContent=s.text.slice(typed); $('say').replaceChildren(s.text.slice(0,typed),i); }
+function spell(){ const i=document.createElement('i'); i.textContent=line.slice(typed); $('say').replaceChildren(line.slice(0,typed),i); }
 function go(){ const now=performance.now(); if(now-last<350)return; last=now; wake(); show(n+1); sound(SCENES[n]); }
+const forward = () => { if(performance.now()-last<350) return; if(phase==='intro'){ wake(); begin(); } else if(phase!=='play') go(); };
 function party(){ wake(); note(1200,0,.08,'square',.2); note(1800,.08,.3,'square',.2); bits.forEach((b,i)=>b.o+=i*31%90); }
 
 document.addEventListener('click',e=>{
   if (e.target===$('mute')){ muted=!muted; wake(); if(ac) out.gain.value=muted?0:.5; $('mute').textContent=muted?'НЯМО':'ЗВУК'; $('mute').setAttribute('aria-pressed',muted); return; }
-  if (n<SCENES.length-1) return go();
+  const b=e.target.closest?.('#pick button'), was=pressed; pressed='';
+  if (b) { if(performance.now()-last>250) { last=performance.now(); choose(+b.dataset.i); } return; }
+  if (phase==='play' && SCENES[n].lvl===2 && e.detail===0) return stitch();           // keyboard press on the button
+  if (phase==='play' || was==='play') return;                                       // the tap that ends a level does not also skip its ending
+  if (n<SCENES.length-1) return forward();
   if (e.target===$('next')){ last=performance.now(); show(0); sound(SCENES[0]); } else party();
 });
-document.addEventListener('keydown',e=>{ if((e.key==='ArrowRight'||e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){ e.preventDefault(); if(n<SCENES.length-1) go(); } });
+document.addEventListener('pointerdown',e=>{ pressed=phase; if(e.target===$('mute')) return; steer(e); if(phase==='play'&&SCENES[n].lvl===2) stitch(); });
+document.addEventListener('pointermove',steer);
+document.addEventListener('keydown',e=>{ if(phase==='play'){ const l=SCENES[n].lvl;
+    if(l===1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')) { e.preventDefault(); G.tx=Math.max(24,Math.min(156,G.tx+(e.key==='ArrowLeft'?-22:22))); }
+    if(l===2&&(e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'&&!e.repeat) { e.preventDefault(); stitch(); } return; } if((e.key==='ArrowRight'||e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){ e.preventDefault(); if(n<SCENES.length-1) forward(); } });
 document.addEventListener('visibilitychange',()=>{ if(ac) document.hidden?ac.suspend():ac.resume(); });
 addEventListener('resize',place);
 let frame=0;
 function tick(now){
-  requestAnimationFrame(tick); if(now-frame<70) return; frame=now;   // about 14 frames a second, like an old GIF
-  const s=SCENES[n]; if(typed<s.text.length && s.id!=='gift'){ typed=Math.min(s.text.length,typed+(s.id==='fine'?7:2)); spell(); if(s.id==='pets') note(190+Math.random()*90,0,.05,'square',.07); if(s.id==='fine') for(const a of [0,.035]) note(260+Math.random()*200,a,.03,'square',.09); }
+  requestAnimationFrame(tick); if(now-frame<(phase==='play'?30:70)) return; const dt=Math.min(.1,(now-frame)/1000); frame=now;   // about 14 frames a second, like an old GIF; smoother in the game
+  if(phase==='play') step(dt,now/1000);
+  const s=SCENES[n]; if(typed<line.length && s.id!=='gift'){ typed=Math.min(line.length,typed+(s.id==='fine'?7:2)); spell(); if(['pets','hero','game','win'].includes(s.id)) note(190+Math.random()*90,0,.05,'square',.07); if(s.id==='fine') for(const a of [0,.035]) note(260+Math.random()*200,a,.03,'square',.09); }
   if(s.id==='app') $('badge').textContent=Math.min(99,1+Math.floor((now-t0)/60))+(now-t0>5900?'+':'');
   draw(now);
 }
-const jump=/^#scene-([1-8])$/.exec(location.hash);    // #scene-5 opens a scene directly, for checking
-show(jump?jump[1]-1:0); requestAnimationFrame(tick);
+const jump=/^#scene-(\d+)$/.exec(location.hash);    // #scene-5 opens a scene directly, for checking
+show(jump?Math.min(SCENES.length,Math.max(1,jump[1]))-1:0); requestAnimationFrame(tick);
 document.fonts?.ready.then(place);
 }
 </script>
