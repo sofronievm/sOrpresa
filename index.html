@@ -24,7 +24,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 #say i{font-style:normal;visibility:hidden}
 #name{position:absolute;left:0;right:0;text-align:center;font:calc(var(--u)*9)/1.3 var(--big);color:#fff;text-shadow:var(--u) var(--u) 0 #12006b,calc(var(--u)*-1) 0 0 #12006b,0 calc(var(--u)*-1) 0 #12006b,var(--u) 0 0 #12006b,0 var(--u) 0 #12006b}
 #badge{position:absolute;padding:calc(var(--u)*4);background:#e6001f;border:calc(var(--u)*2) solid #fff;color:#fff;font:calc(var(--u)*9)/1 var(--big)}
-#pick{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*30);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*4)}
+#pick{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*40);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*4)}
 #pick button{aspect-ratio:1;padding:0;border:calc(var(--u)*2) solid #12006b;background:#fff;box-shadow:calc(var(--u)*2) calc(var(--u)*2) 0 #12006b;cursor:pointer}
 #pick canvas{position:static;display:block}
 #pick button:focus-visible{outline:3px solid #e6001f;outline-offset:2px}
@@ -76,14 +76,15 @@ const SCENES = [
   {id:'app',  app:'outlook', who:'dog', bg:['#ff5ac8','#ff2a9d'], name:'MS Outlook',       text:ALARM},
   {id:'app',  app:'ring',    who:'cat', bg:['#00e0ff','#00b4f0'], name:'RingCentral',      text:ALARM},
   {id:'me',   bg:['#ff8ad0','#ff66bd'], text:'За твое щастие оплешивяващият ти годеник от време на време те слуша и знае, че искаш да си ползваш ръцете, без да гледаш екрани\u00a0:)'},
-  {id:'hero', bg:['#a020ff','#7a00e0'], text:'Но първо – игра! Ти си Главната шивачка. Мини 3 нива и голямата награда е твоя!'},
-  {id:'game', lvl:1, bg:['#ffb3d9','#ff9ccd'], text:'НИВО 1: Котето открадна преждата! Хвани 8 кълбета, за да му изплетеш шал.', hint:'<< Мести кошницата >>',
-    won:'Шалът е готов! Котето е във възторг. Да, точно така изглежда, когато е във възторг.'},
-  {id:'game', lvl:2, bg:['#8fe8ff','#6fdcff'], text:'НИВО 2: Кучето скъса палтото си от радост! Натисни екрана, когато иглата е в зеленото. Трябват 6 бода.', hint:'Натисни в зеленото!',
-    won:'Зашито! Кучето обещава, че няма да се повтори. (Ще се повтори.)'},
-  {id:'game', lvl:3, bg:['#ffe66b','#ffd93b'], text:'НИВО 3: Годеникът пак няма какво да облече! Ти си дизайнерът – измисли му нова визия.', hint:['Избери цвят','Избери десен','Нещо за главата'],
-    won:'Шедьовър! Годеникът е готов за Седмицата на модата. Или поне за до магазина.'},
-  {id:'win',  bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'ПОБЕДА! Ти си шампион по шиене, плетене и търпение. А сега – голямата награда!'},
+  {id:'hero', bg:['#a020ff','#7a00e0'], text:'Но нека първо тестваме твоите съществуващи умения! Победи игричките и виж какво те чака накрая.'},
+  // lost: shown when the hearts run out, then the level starts again a little easier
+  {id:'game', lvl:1, bg:['#ffb3d9','#ff9ccd'], text:'Котето се заигра с кълбетата прежда и прави каквото правят котетата. Ще успееш ли да уловиш достатъчно, за да му направим шалче?', hint:['<< Мести кошницата >>','Кълбета – да! Чаши – не!'],
+    won:'Е, браво бе! Виж го колко е доволно с новото си шалче.', lost:'Котето спечели този рунд. Хайде пак!'},
+  {id:'game', lvl:2, bg:['#8fe8ff','#6fdcff'], text:'Кучонито си скъса повода, как ще го разходим сега? Де да имаше какво да направим...', hint:'Натисни в зеленото!',
+    won:'Айде на разходка! Той обещава, че няма да се повтори... (Със сигурност ще се повтори.)', lost:'Ох, конецът се скъса! Кучонито още чака. Хайде пак!'},
+  {id:'game', lvl:3, bg:['#ffe66b','#ffd93b'], text:'Смотаният ти годеник пак иска да излезе с оная грозна блуза... Няма да му позволиш да те излага пред хората, нали?', memo:'Запомни визията!', hint:['Какъв цвят беше?','Какъв десен беше?','Какво имаше на главата?'], free:['Сега ти! Избери цвят','Избери десен','Нещо за главата'],
+    won:'Добре, че си ти, за да не го помислят за бездомен. Готов е за Милано... или поне за до магазина.', lost:'О, не! Той пак посяга към грозната блуза. Хайде пак!'},
+  {id:'win',  bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'Успя! Не знам как, но го направи. Ти си истинска вълшебница! А сега – голямата награда!'},
   {id:'gift', bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'За такава хубава девойка – малко практика по шев и кройка!'},
   {id:'fine', bg:['#00c2b8','#00a89f'], text:'За повече информация обърнете се към годеника си. Вече му казахте „да“, така че няма връщанки. Ако не искате да звънкате по телефони, може и той да звънне вместо вас. Стандартните гушки и целувки се приемат като заплащане за тази допълнителна услуга.'}
 ];
@@ -287,7 +288,14 @@ const YC=['#ff2a4d','#2f7bff','#1fc24a','#ffb400','#b04cff'];
 function yarn(x,y,r,c,a=0){ E(x,y,r+1,r+1,'#12006b'); F(x,y,r,r,(i,j)=>{ const u=i*Math.cos(a)+j*Math.sin(a), v=j*Math.cos(a)-i*Math.sin(a); return (u>0?(Math.floor(u+v*v*.08+90)%4===0):(Math.floor(v+u*u*.08+90)%4===0))?'#ffffff':c; }); }
 function basket(x,y){ B(x-21,y,43,20,6,'#12006b'); for(let j=0;j<16;j++) for(let i=0;i<39-Math.floor(j/4)*2;i++) R(x-19+Math.floor(j/4)+i,y+2+j,1,1,((i>>2)+(j>>2))&1?'#c98a3c':'#f0b860'); B(x-23,y-3,47,7,3,'#12006b'); R(x-21,y-1,43,3,'#ffd98a'); }
 function scarf(x,y){ for(const [a,b,w,h] of [[-36,0,73,14],[10,8,16,40]]) { B(x+a-2,y+b-2,w+4,h+4,4,'#12006b'); for(let i=0;i<(w>h?w:h);i+=6) w>h?R(x+a+i,y+b,Math.min(6,w-i),h,YC[(i/6)%5]):R(x+a,y+b+i,w,Math.min(6,h-i),YC[(i/6+2)%5]); } for(let i=0;i<4;i++) R(x+11+i*4,y+50,2,6,YC[i]); }
-function coatOn(x,y,fixed){ F(x,y-32,41,34,(a,c)=>c>20||c<-26?0:Math.abs(a)>38||c>17?'#12006b':((a+80)%16<3&&(c+60)%12<3)?'#ffee00':'#2f7bff'); if(fixed) for(let i=0;i<7;i++){ L(x-27+i*8,y-36,x-22+i*8,y-28,'#fff'); L(x-22+i*8,y-36,x-27+i*8,y-28,'#fff'); } else P([[x-26,y-32],[x-12,y-38],[x,y-33],[x+13,y-39],[x+26,y-32],[x+12,y-26],[x,y-30],[x-13,y-25]],'#12006b'); }
+const LEAD='#ff5a1f';
+function lead(x,y,X,Y,sag){ for(const [w,c,o] of [[6,'#12006b',0],[4,LEAD,1]]) for(let i=0;i<=30;i++){ const q=i/30; R(x+(X-x)*q-2+o,y+(Y-y)*q+Math.sin(q*3.14)*sag-2+o,w,w,c); } }
+function leash(floor,fixed){                 // from her hand to the dog's collar, whole or torn in two
+  if(fixed){ lead(45,floor-46,114,floor-61,16); for(const q of [-1,1]) L(80-q*4,floor-42,80+q*4,floor-34,'#fff',2); return; }
+  lead(36,floor-24,57,floor-8,5); lead(114,floor-61,84,floor-34,7);
+  for(const [x,y] of [[59,floor-7],[82,floor-33]]) for(let i=0;i<4;i++) L(x,y,x+(x<70?5:-5),y-5+i*3,i%2?LEAD:'#12006b'); }
+const UGLY={c:'#8b8a3e',p:()=>(a,b)=>{ const e=(x,y,r)=>(a-x)**2+(b-y)**2<r*r; return e(24,40,5)||e(66,30,4)?'#5a3a1c':e(80,46,6)?((a+b)%4<2?'#c9b48a':'#7a5b30'):Math.abs((a%16)-8)+b%22<9?'#c65a1e':b%22===11?'#6a2f6e':'#8b8a3e'; }};   // that blouse
+function mug(x,y){ E(x+8,y,5,5,'#12006b'); E(x+8,y,2,2,'#ffb3d9'); B(x-8,y-9,16,18,3,'#12006b'); B(x-6,y-7,12,14,2,'#fff'); R(x-6,y-2,12,4,'#e6001f'); R(x-6,y-7,12,2,'#6b3a1a'); }
 // what the fiance wears in level 3
 const COL3=[['Червено','#e6001f'],['Синьо','#2456d6'],['Жълто','#ffb800'],['Розово','#ff4fa3']];
 const mix=(c,k)=>{ const v=parseInt(c.slice(1),16),f=s=>Math.max(0,Math.min(255,Math.round((v>>s&255)*k))); return '#'+[16,8,0].map(s=>f(s).toString(16).padStart(2,'0')).join(''); };
@@ -369,14 +377,15 @@ function sound(s){
     setTimeout(()=>{ if(SCENES[n].id!=='gift')return; tune(); loop=setInterval(()=>document.hidden||tune(),TUNE.length*140); },1100); }
 }
 
-/* ---------- mini game: nobody can lose, it only takes as long as it takes ---------- */
-let G={}, pressed='';
+/* ---------- mini game: three hearts a level; every retry is a bit easier and has one heart more ---------- */
+let G={}, pressed='', tries=0;
+const YARNS=15, STITCHES=8, LOOKS=3, ease=()=>Math.min(tries,4);     // how much is needed to win each level
 const lift = (c,w,h) => { const o=g; g=c.getContext('2d'); w(); g=o; };              // draw into another canvas
 function begin(){
   phase='play'; last=performance.now(); const s=SCENES[n];
-  G = {x:90, tx:90, got:0, balls:[], next:.3, a:-1.57, miss:0, stab:0, pop:[], pick:[]};
-  $('say').hidden=true; $('tv').style.touchAction='none'; $('next').textContent=s.lvl===3?s.hint[0]:s.hint;
-  if (s.lvl===3) choices();
+  G = {x:90, tx:90, got:0, balls:[], next:.3, a:-1.57, stab:0, pop:[], pick:[], sewn:[], time:0, hp:3+ease(), hurt:0, round:0, show:0, wait:0, goal:[0,0,0]};
+  $('say').hidden=true; $('tv').style.touchAction='none'; $('next').textContent=s.lvl===2?s.hint:s.hint[0];
+  if (s.lvl===3) reveal();
   note(523,0,.1); note(784,.1,.2);
 }
 function win(){
@@ -384,32 +393,52 @@ function win(){
   $('pick').hidden=true; $('say').hidden=false; $('tv').style.touchAction=''; $('next').textContent='Натисни екрана >>'; spell(); place();
   [523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.1,i===5?.5:.11,'square',.22)); if(s.lvl===1) setTimeout(meow,750); if(s.lvl===2) { bark(.8); bark(1.05); }
 }
+function hit(){                               // a mistake costs a heart; true when it was the last one
+  G.hp--; G.hurt=.35; note(200,0,.2,'sawtooth',.2,90); if(G.hp>0) return false;
+  tries++; phase='intro'; last=performance.now()+450; line=SCENES[n].lost; typed=calm?line.length:0; t0=performance.now();
+  $('pick').hidden=true; $('say').hidden=false; $('tv').style.touchAction=''; $('next').textContent='Пробвай пак >>'; spell(); place(); [392,349,311,262].forEach((f,i)=>note(f,.2+i*.16,.16,'square',.2)); return true;
+}
+function reveal(){                            // level 3: he models a look for a moment, then she repeats it from memory; the last look is hers to invent
+  G.pick=[]; G.wait=0; $('pick').hidden=true;
+  if (G.round>=LOOKS) { G.goal=null; note(784,0,.1); note(1047,.1,.25); return choices(); }
+  G.goal=G.goal.map(v=>(v+1+Math.floor(Math.random()*3))%4); G.show=[2.2,1.5,1][G.round]+ease()*.4; $('next').textContent=SCENES[n].memo; [660,880].forEach((f,i)=>note(f,i*.1,.12));
+}
+const shuffled = a => { for(let i=a.length;i-->1;){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function choices(){
   const k=G.pick.length, c=k?COL3[G.pick[0]][1]:'';
-  $('pick').replaceChildren(...[COL3,PAT,HAT][k].map((o,i)=>{ const b=document.createElement('button'), v=document.createElement('canvas'); b.type='button'; b.ariaLabel=o[0]; b.dataset.i=i;
+  $('pick').replaceChildren(...shuffled([0,1,2,3]).map(i=>{ const o=[COL3,PAT,HAT][k][i], b=document.createElement('button'), v=document.createElement('canvas'); b.type='button'; b.ariaLabel=o[0]; b.dataset.i=i;
     v.width=v.height=k===2?90:34; lift(v,()=>{ if(k===0) R(0,0,34,34,o[1]); if(k===1) BP(0,0,34,34,0,o[1](c)); if(k===2) o[1](45,48,c); }); b.append(v); return b; }));
-  $('pick').hidden=false; $('next').textContent=SCENES[n].hint[k];
+  $('pick').hidden=false; $('next').textContent=(G.goal?SCENES[n].hint:SCENES[n].free)[k];
 }
-const outfit = () => G.pick&&G.pick.length ? {c:COL3[G.pick[0]][1], p:G.pick.length>1?PAT[G.pick[1]][1]:null, h:G.pick.length>2?HAT[G.pick[2]][1]:null} : null;
-function choose(i){ G.pick.push(i); note(660+G.pick.length*150,0,.1); note(990+G.pick.length*150,.08,.2); G.pop.push({x:108,y:H-120,t:0}); if(G.pick.length===3) win(); else choices(); }
-const SPOT=[48,132,90,66,114,78], reach=()=>11+Math.min(15,G.miss*3), tipX=()=>90+58*Math.sin(G.a);
+const outfit = (p=G.pick) => p&&p.length ? {c:COL3[p[0]][1], p:p.length>1?PAT[p[1]][1]:null, h:p.length>2?HAT[p[2]][1]:null} : UGLY;
+function choose(i){
+  if (phase!=='play'||G.show>0||G.wait>0) return;
+  if (G.goal && G.goal[G.pick.length]!==i) { if(!hit()) { G.pick=[]; G.show=1; $('pick').hidden=true; $('next').textContent=SCENES[n].memo; } return; }       // wrong: one more short look
+  G.pick.push(i); note(660+G.pick.length*150,0,.1); note(990+G.pick.length*150,.08,.2); G.pop.push({x:108,y:H-120,t:0});
+  if (G.pick.length<3) choices(); else if (G.goal) { G.round++; G.wait=.8; $('pick').hidden=true; $('next').textContent='Точно така!'; } else win();
+}
+const SPOT=[48,126,84,60,116,72,130,96], spotX=()=>SPOT[G.got]+(G.got>3?Math.sin(G.time*1.4)*8:0), reach=()=>10-G.got*.28+ease()*2, tipX=()=>90+58*Math.sin(G.a);   // from the fifth stitch the target moves
 function stitch(){
-  if (G.stab>0) return; G.stab=.4;
-  if (Math.abs(tipX()-SPOT[G.got])<=reach()) { G.pop.push({x:SPOT[G.got],y:clothY(),t:0}); G.got++; note(330,0,.05,'square',.3); note(880+G.got*80,.05,.15); if(G.got===6) setTimeout(()=>{ if(phase==='play'&&SCENES[n].lvl===2) win(); },550); }
-  else { G.miss++; note(200,0,.18,'sawtooth',.2,110); }
+  if (G.stab>0||G.got>=STITCHES) return; G.stab=.4; const z=spotX();
+  if (Math.abs(tipX()-z)<=reach()+1) { G.sewn.push(z); G.pop.push({x:z,y:clothY(),t:0}); G.got++; note(330,0,.05,'square',.3); note(880+G.got*80,.05,.15); if(G.got===STITCHES) G.wait=.55; }
+  else hit();
 }
 const steer = e => { if(phase!=='play') return; const r=$('tv').getBoundingClientRect(); G.tx=Math.max(24,Math.min(156,(e.clientX-r.left)/r.width*W)); };
-const clothY = () => Math.round((34+H-33-112)/2)+10, catX = T => 90+Math.sin(T*.9)*34;
+const clothY = () => Math.round((34+H-33-112)/2)+10, catX = T => 90+Math.sin(T*1.5)*32+Math.sin(T*2.7)*14;
 function step(dt, T){                         // moves the game on by dt seconds
-  const s=SCENES[n], f=H-33; G.pop.forEach(p=>p.t+=dt); G.pop=G.pop.filter(p=>p.t<.6);
+  const s=SCENES[n], f=H-33; G.pop.forEach(p=>p.t+=dt); G.pop=G.pop.filter(p=>p.t<.6); G.time+=dt; G.hurt-=dt;
   if (s.lvl===1) {
-    const d=G.tx-G.x, m=230*dt; G.v=Math.abs(d)>2; G.x+=Math.max(-m,Math.min(m,d));
-    if ((G.next-=dt)<0) { G.next=1.05; G.balls.push({x:catX(T)+(G.balls.length%2?16:-16),y:112,c:YC[(G.k=(G.k||0)+1)%5]}); note(500,0,.12,'triangle',.25,260); }
-    for (const b of G.balls) { b.y+=(H*.17+G.got*3)*dt; const by=f-35;
-      if (!b.done && b.y>by-5 && b.y<by+12 && Math.abs(b.x-G.x)<27) { b.done=1; G.got++; G.pop.push({x:b.x,y:by-8,t:0}); note(700+G.got*70,0,.08); note(1050+G.got*70,.07,.14); } }
-    G.balls=G.balls.filter(b=>!b.done&&b.y<f+12); if(G.got>=8) win();
+    const d=G.tx-G.x, m=270*dt, k=1-ease()*.09; G.v=Math.abs(d)>2; G.x+=Math.max(-m,Math.min(m,d));
+    if ((G.next-=dt)<0) {                     // she can always reach the next ball in time; a mug never follows a mug
+      G.next=(.78-G.got*.018)/k; const cup=!G.cup&&G.k>1&&Math.random()<.42; G.cup=cup; G.k=(G.k||0)+1;
+      G.balls.push({x:Math.max(28,Math.min(152,catX(T)+(G.k%2?16:-16))),y:112,cup,c:YC[G.k%5]}); note(cup?900:500,0,.12,'triangle',.25,cup?500:260); }
+    for (const b of G.balls) { b.y+=H*(.32+G.got*.015)*k*dt; const by=f-35;
+      if (!b.done && b.y>by-5 && b.y<by+12 && Math.abs(b.x-G.x)<24) { b.done=1; if(b.cup) { if(hit()) return; } else { G.got++; G.pop.push({x:b.x,y:by-8,t:0}); note(700+G.got*45,0,.08); note(1050+G.got*45,.07,.14); } }
+      else if (!b.done && b.y>=f-4) { b.done=1; if(b.cup) note(2400,0,.09,'square',.1); else if(hit()) return; } }
+    G.balls=G.balls.filter(b=>!b.done); if(G.got>=YARNS) return win(); $('next').textContent=s.hint[Math.floor(G.time/2.5)%2];
   }
-  if (s.lvl===2) { if(G.stab>0) G.stab-=dt; else if(G.got<6) G.a+=dt*(1.15+G.got*.05); }
+  if (s.lvl===2) { if(G.stab>0) G.stab-=dt; else if(G.got<STITCHES) G.a+=dt*(1.6+G.got*.09)*(1-ease()*.08); if(G.wait>0&&(G.wait-=dt)<=0) return win(); }
+  if (s.lvl===3) { if(G.show>0&&(G.show-=dt)<=0) choices(); if(G.wait>0&&(G.wait-=dt)<=0) reveal(); }
 }
 function drawGame(s, T, floor){
   const talk=typed<line.length, on=phase==='play', done=phase==='won';
@@ -420,25 +449,27 @@ function drawGame(s, T, floor){
     const x=Math.round(catX(T));
     g.save(); g.beginPath(); g.rect(0,24,W,92); g.clip(); cat(x,168,'smug',T,false,false); g.restore();
     R(0,113,W,16,'#12006b'); R(0,115,W,12,'#c98a3c'); R(0,115,W,2,'#ffd98a'); for(const q of [-1,1]) { E(x+q*16,115,9,6,K); E(x+q*16,115,7,4,WH); }
-    for (let i=0;i<8;i++) i<G.got ? yarn(20+i*20,121,4,YC[i%5]) : (E(20+i*20,121,4,4,'#12006b'),E(20+i*20,121,3,3,'#8a5a20'));
-    for (const b of G.balls) { L(b.x,129,b.x,b.y-8,b.c); yarn(Math.round(b.x),Math.round(b.y),8,b.c,b.y*.06); }
+    for (let i=0;i<YARNS;i++) i<G.got ? yarn(13+i*11,121,3,YC[i%5]) : (E(13+i*11,121,4,4,'#12006b'),E(13+i*11,121,3,3,'#8a5a20'));
+    for (const b of G.balls) { if(b.cup) { mug(Math.round(b.x),Math.round(b.y)); continue; } L(b.x,129,b.x,b.y-8,b.c); yarn(Math.round(b.x),Math.round(b.y),8,b.c,b.y*.06); }
     const m=Math.round(G.x); mini(m,floor-2,T,G.v); basket(m,floor-31);
   }
   if (s.lvl===2) {
-    if (!on) { dog(116,floor-3,T,talk); coatOn(116,floor-3,done); mini(28,floor-2,T,false,done); return; }
+    if (!on) { dog(116,floor-3,T,talk); mini(28,floor-2,T,false,done); leash(floor,done); return; }
     dog(124,floor+42,T,false); mini(32,floor-2,T,G.stab>0);
-    const y=clothY(), w=reach(), z=SPOT[G.got]; B(12,y-34,156,68,6,'#12006b'); BP(14,y-32,152,64,5,(a,c)=>((a+Math.floor(c/16)%2*12)%24<3&&c%16<3)?'#ffee00':'#2f7bff');
+    const y=clothY(), w=reach(), z=spotX(); B(12,y-34,156,68,6,'#12006b'); BP(14,y-32,152,64,5,(a,c)=>a%12<1||c%12<1?'#5a9be8':'#3f7fd6'); R(14,y-17,152,34,'#12006b'); BP(14,y-15,152,30,0,(a,c)=>c<3||c>26?'#c23a08':(a+c)%6<1?'#ff8a55':LEAD);
     P([[28,y],[48,y-6],[68,y-2],[90,y-7],[112,y-1],[134,y-6],[154,y],[132,y+5],[110,y+2],[88,y+7],[66,y+3],[46,y+6]],'#12006b');
-    if (G.got<6) { const c=Math.floor(T*3)%2?'#1fe000':'#7dff5e'; R(z-w,y-30,2*w+1,4,c); R(z-w,y+27,2*w+1,4,c); R(z-w,y-30,3,61,c); R(z+w-2,y-30,3,61,c); }
-    for (let i=0;i<G.got;i++) for (const q of [-1,1]) L(SPOT[i]-6,y-q*9,SPOT[i]+6,y+q*9,'#fff',3);
+    if (G.got<STITCHES) { const c=Math.floor(T*3)%2?'#1fe000':'#7dff5e'; R(z-w,y-30,2*w+1,4,c); R(z-w,y+27,2*w+1,4,c); R(z-w,y-30,3,61,c); R(z+w-2,y-30,3,61,c); }
+    for (let i=0;i<G.got;i++) for (const q of [-1,1]) L(G.sewn[i]-5,y-q*9,G.sewn[i]+5,y+q*9,'#fff',3);
     const x=Math.round(tipX()), tip=y-(G.stab>.12?-4:16);
     L(x,24,x,tip-34,'#ff2a4d',2); P([[x-4,tip-36],[x+5,tip-36],[x+4,tip-12],[x+1,tip+2],[x,tip+2],[x-3,tip-12]],'#12006b'); P([[x-2,tip-34],[x+3,tip-34],[x+2,tip-12],[x+1,tip-1],[x-1,tip-12]],'#eef2ff'); R(x,tip-32,1,7,'#12006b');
   }
   if (s.lvl===3) {
-    if (!on) { man(112,floor-(done?26:0),T,talk,done?outfit():null); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,done); return; }
-    man(110,floor-34,T,false,outfit()); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,false);
+    if (!on) { man(112,floor-(done||H>315?26:0),T,talk,done?outfit():UGLY); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,done); return; }
+    man(110,floor-34,T,false,G.show>0?outfit(G.goal):outfit()); if(G.goal) for(let i=0;i<LOOKS;i++) { E(150+i*10,33,4,4,'#12006b'); E(150+i*10,33,3,3,i<G.round?'#1fe000':'#fff'); }
+    if(G.show>0) for(let i=0;i<8;i++) spark(110+Math.cos(i*.785+T)*66,floor-105+Math.sin(i*.785+T)*52,3,'#fff'); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,false);
     L(37,floor-24,37,floor-12,'#ffee00',3); for(let i=0;i<4;i++) R(37,floor-23+i*3,2,1,'#12006b');
   }
+  if (on) { for(let i=0;i<Math.max(3,G.hp);i++) { heart(5+i*11,(s.lvl===1?134:29),'#12006b'); heart(4+i*11,(s.lvl===1?133:28),i<G.hp?'#ff2a4d':'#fff'); } if(G.hurt>0) for(const q of [[0,24,W,4],[0,floor,W,4],[0,24,4,H],[W-4,24,4,H]]) R(...q,'#e6001f'); }
   for (const p of G.pop) for (let i=0;i<6;i++) spark(p.x+Math.cos(i*1.05)*p.t*50,p.y+Math.sin(i*1.05)*p.t*50,2,i%2?'#fff':'#ffee00');
 }
 
@@ -454,9 +485,9 @@ function place(){
   if (s.id==='gift'){ const a=($('v').offsetTop+$('v').firstElementChild.offsetHeight)/u, b=($('v').offsetTop+$('vt').offsetTop)/u; tight=b-a<150; giftY=Math.round((a+b)/2-(tight?0:14)); }   // short phones: machine beside the logo
 }
 function show(i){
-  n=i; const s=SCENES[n], same=n&&SCENES[n-1].text===s.text; t0=performance.now(); line=s.text; phase=s.id==='game'?'intro':''; typed=same||calm?line.length:0;
+  n=i; tries=0; G={}; const s=SCENES[n], same=n&&SCENES[n-1].text===s.text; t0=performance.now(); line=s.text; phase=s.id==='game'?'intro':''; typed=same||calm?line.length:0;
   $('say').hidden=s.id==='gift'; $('say').className=s.id==='app'?'box':s.id==='fine'?'box fine':''; $('say').style.setProperty('--tail',s.who==='both'?'24%':s.id==='game'?'60%':'50%');
-  $('badge').hidden=s.id!=='app'; $('name').hidden=s.id!=='app'; $('name').textContent=s.name||'';
+  $('top').textContent=s.lvl?'НИВО '+s.lvl:'ТЕЛЕШОП!'; $('badge').hidden=s.id!=='app'; $('name').hidden=s.id!=='app'; $('name').textContent=s.name||'';
   $('pick').hidden=true; $('tv').style.touchAction=''; $('promo').hidden=n!==0; $('v').hidden=s.id!=='gift'; if(s.id==='gift') $('vt').textContent=s.text;
   $('next').textContent=n===SCENES.length-1?'Отначало':phase?'Старт >>':'Натисни екрана >>'; spell(); place();
 }
