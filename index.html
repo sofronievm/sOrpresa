@@ -85,7 +85,7 @@ const SCENES = [
   {id:'game', lvl:3, bg:['#ffe66b','#ffd93b'], text:'Смотаният ти годеник пак иска да излезе с оная грозна блуза... Няма да му позволиш да те излага пред хората, нали?', memo:'Запомни визията!', hint:['Какъв цвят беше?','Какъв десен беше?','Какво имаше на главата?'], free:['Сега ти! Избери цвят','Избери десен','Нещо за главата'],
     won:'Добре, че си ти, за да не го помислят за бездомен. Готов е за Милано... или поне за до магазина.', lost:'О, не! Той пак посяга към грозната блуза. Хайде пак!'},
   {id:'game', lvl:4, bg:['#c9a0ff','#b98af5'], text:'Котинга се скри в кошниците с прежда и мисли, че никой не го вижда. Гъделичкай го всеки път, щом си покаже главата!', hint:['Гъделичкай котинга!','Не пипай игленика!'],
-    won:'Предаде се! Мърка от удоволствие, но никога няма да си признае. Само се пази от ноктаците', lost:'Котинга се измъкна. Хайде пак!'},
+    won:'Предаде се! Мърка от удоволствие, но никога няма да си признае. Само се пази от ноктаците.', lost:'Котинга се измъкна. Хайде пак!'},
   {id:'game', lvl:5, bg:['#b6f28a','#9fe870'], text:'Кучонито иска ново яке, защото изяде старото. Изрежи плата точно по тебеширената линия!', hint:['Следвай линията!'],
     won:'Кройка като от Париж! Кучонито вече пита има ли и шапка към якето.', lost:'Опа, накриво! Кучонито гледа с кравешките си очички. Хайде пак!'},
   {id:'game', lvl:6, bg:['#ffb27a','#ff9f5c'], text:'Годеникът ти твърди, че е размер М. Вземи метъра и провери! Дръж екрана и пусни, щом метърът стигне зеленото.', hint:['Дръж и пусни!'],
@@ -93,7 +93,7 @@ const SCENES = [
   {id:'game', lvl:7, bg:['#ff9ab0','#ff8098'], text:'На Котинга шалчето вече не му стига, иска и пуловер! Плети в ритъм: натисни всяко кълбо, щом стигне кръгчето.', hint:['Плети в ритъм!'],
     won:'Пуловерът е готов! Котинга е трогнат до сълзи. Просто не му личи.', lost:'Изпусна бримка и всичко се разплете. Хайде пак!'},
   {id:'game', lvl:8, bg:['#7ff0e0','#60e4d2'], text:'Кучонито намери любимото ти копче и го скри под един напръстник. Гледай внимателно, той е професионалист!', hint:['Гледай копчето!','Къде е копчето?'],
-    won:'Копчето е спасено! Кучонито се кълне, че само си го е пазил за после.', lost:'Кучонито те изигра, ама виж ог колко е горд. Хайде пак!'},
+    won:'Копчето е спасено! Кучонито се кълне, че само си го е пазил за после.', lost:'Кучонито те изигра, ама виж го колко е горд. Хайде пак!'},
   {id:'game', lvl:9, bg:['#ffd76b','#ffca3b'], text:'Последно ниво! Годеникът ти предложи да носи платовете. Тури му ги на главата, без да ги изпуснеш!', hint:['Натисни, за да пуснеш!'],
     won:'Всички платове са горе! Вратът му ще го помни дълго, но той е много горд с теб.', lost:'Платовете се разхвърчаха, а годеникът изчезна някъде отдолу. Хайде пак!'},
   {id:'win',  bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'Успя! Не знам как, но го направи. Ти си истинска вълшебница! А сега – голямата награда!'},
@@ -409,23 +409,23 @@ function thimble(x,y){ P([[x-14,y-34],[x+15,y-34],[x+20,y],[x-19,y]],'#12006b');
 function pullover(x,y){ F(x,y-26,44,41,(a,c)=>c<-17||c>19?0:Math.abs(a)>41-Math.abs(c)*.1||c<-15||c>17?'#12006b':((c+30)%10<5?((a+90)%6<3&&(c+30)%5<2?'#fff':'#ff2a9d'):((a+90)%6<3?'#7a3be0':'#8f55f0'))); heart(x-7,y-32,'#ffee00',2); }
 function jacket(x,y){ F(x,y-32,41,34,(a,c)=>c>20||c<-26?0:Math.abs(a)>38||c>17||Math.abs(a)<1?'#12006b':((a+80)%16<3&&(c+60)%12<3)?'#ffee00':'#2f7bff'); for(const q of [-14,0]) button(x+7,y-34+q+8,4); }
 const roll = (x,y,w,i) => { R(x-w/2-1,y-9,w+2,10,'#12006b'); const c=YC[i%5], p=PAT[i%3][1](c); BP(Math.round(x-w/2),y-8,Math.round(w),8,0,(a,b)=>b<1?mix(c,1.3):p(a,b+i)); };
-const STEPS=16, METRES=['Ръкав','Талия','Врат','Рамене','Крачол','Глава','Его'], MLEN=[62,96,48,112,84,56,146], TUNE7=[0,2,4,2,5,4,2,0,4,5,7,5,4,2,4,0], ROLLS=10, HIDES=4;
+const STEPS=16, METRES=['Ръкав','Талия','Врат','Рамене','Крачол','Глава','Его'], MLEN=[62,96,48,112,84,56,146], TUNE7=[0,2,4,2,5,4,2,0,4,5,7,5,4,2,4,0], ROLLS=12, HIDES=4, TICKLES=18;
 const chalk = d => 90+Math.sin(d/33)*34+Math.sin(d/15.5)*8, CUT=1250;
 const LX=[34,90,146], shelfY = r => fl()-24-(2-r)*(fl()-24-80)/2;
 const GAME={
   4:{ start(){ G.pops=[]; G.next=.4; G.duds=0; },
     step(dt,s){ say(s.hint[Math.floor(G.time/2.5)%2]);
-      if((G.next-=dt)<0) { G.next=(.64-G.got*.014)/kid(); const free=[0,1,2,3,4,5,6,7,8].filter(i=>i!==G.lastI&&!G.pops.some(p=>p.i===i)), i=free[Math.floor(Math.random()*free.length)], dud=G.time>1&&!G.duds&&Math.random()<.4; G.duds=dud?1:0; G.lastI=i;
-        G.pops.push({i,dud,t:0,d:(.98-G.got*.02)/kid()}); note(dud?300:760,0,.07,'triangle',.2,dud?240:980); }
+      if((G.next-=dt)<0) { G.next=(.55-G.got*.011)/kid(); const free=[0,1,2,3,4,5,6,7,8].filter(i=>i!==G.lastI&&!G.pops.some(p=>p.i===i)), i=free[Math.floor(Math.random()*free.length)], dud=G.time>1&&!G.duds&&Math.random()<.55; G.duds=dud?1:0; G.lastI=i;
+        G.pops.push({i,dud,t:0,d:(.86-G.got*.014)/kid()}); note(dud?300:760,0,.07,'triangle',.2,dud?240:980); }
       for(const p of G.pops) { p.t+=dt; if(p.ok) p.ok+=dt; else if(p.t>p.d&&!p.dud) { p.gone=1; if(hit()) return; } }
       G.pops=G.pops.filter(p=>!p.gone&&(p.ok?p.ok<.4:p.t<=p.d)); },
     down(x,y){ const p=G.pops.filter(p=>!p.ok).find(p=>Math.abs(LX[p.i%3]-x)<29&&y>shelfY(Math.floor(p.i/3))-42&&y<shelfY(Math.floor(p.i/3))+22); if(!p) return;
-      if(p.dud) { p.t=9; hit(); return; } p.ok=.01; G.got++; good(LX[p.i%3],shelfY(Math.floor(p.i/3))-20,G.got); if(G.got>=14) win(); },
+      if(p.dud) { p.t=9; hit(); return; } p.ok=.01; G.got++; good(LX[p.i%3],shelfY(Math.floor(p.i/3))-20,G.got); if(G.got>=TICKLES) win(); },
     key(k){ if(k>='1'&&k<='9') this.down(LX[(k-1)%3],shelfY(Math.floor((k-1)/3))-10); },
     draw(T,f){ for(let i=0;i<9;i++) { const x=LX[i%3], y=Math.round(shelfY(Math.floor(i/3))), p=G.pops.find(p=>p.i===i);
-        if(p) { const u=p.ok?1:Math.min(1,p.t/.13,Math.max(0,(p.d-p.t)/.13)), h=Math.round(y+16-u*27), w=p.ok?Math.round(Math.sin(p.ok*50)*2):0; p.dud?cushion(x,h+4):kitty(x+w,h,p.ok?'happy':''); if(p.ok) heart(x+15,y-32,'#ff2a4d'); }
+        if(p) { const u=p.ok?1:Math.min(1,p.t/.13,Math.max(0,(p.d-p.t)/.13)), h=Math.round(y+16-u*27), w=p.ok?Math.round(Math.sin(p.ok*50)*2):0; g.save(); g.beginPath(); g.rect(0,24,W,y-8); g.clip(); p.dud?cushion(x,h+4):kitty(x+w,h,p.ok?'happy':''); g.restore(); if(p.ok) heart(x+15,y-32,'#ff2a4d'); }
         yarn(x-12,y+1,5,YC[i%5]); yarn(x+13,y+1,5,YC[(i+2)%5]); basket(x,y+2); }
-      for(let i=0;i<14;i++) { R(66+i*8,30,6,6,'#12006b'); R(67+i*8,31,4,4,i<G.got?'#1fe000':'#fff'); } },
+      for(let i=0;i<TICKLES;i++) { R(50+i*7,30,6,6,'#12006b'); R(51+i*7,31,4,4,i<G.got?'#1fe000':'#fff'); } },
     idle(T,f,done,talk){ cat(116,f-3,done?'grumpy':'smug',T,talk); done?0:basket(116,f-17); mini(28,f-2,T,false,done); if(done) for(let i=0;i<3;i++) heart(66+i*6,f-60-(T*20+i*17)%50,'#ff2a4d'); } },
   5:{ start(){ G.d=0; G.x=G.tx=chalk(0); G.off=0; G.safe=1.2; G.trail=[]; },
     step(dt){ const v=(78+G.d*.03)*kid(), m=300*dt, e=G.tx-G.x; G.d+=v*dt; G.x+=Math.max(-m,Math.min(m,e)); G.safe-=dt; G.trail.push([G.d,G.x]); while(G.trail.length&&G.trail[0][0]<G.d-80) G.trail.shift();
@@ -439,13 +439,13 @@ const GAME={
       R(44,29,128,8,'#12006b'); R(45,30,126,6,'#fff'); R(45,30,126*Math.min(1,G.d/CUT),6,'#1fe000'); },
     idle(T,f,done,talk){ dog(116,f-3,T,talk); if(done) jacket(116,f-3); mini(28,f-2,T,false,done); if(!done) scissors(52,f-26,2); } },
   6:{ start(){ G.len=0; G.hold=0; G.wait=0; },
-    zone(){ return 7.6-G.got*.12+ease()*1.5+1.6; }, speed(){ return (82+G.got*8)*kid(); },
-    step(dt){ if(G.wait>0) { if((G.wait-=dt)<=0) { G.len=0; if(G.got>=METRES.length) return win(); } return; }
+    zone(){ return 8.6-G.got*.22+ease()*1.5; }, goal(){ const k=Math.min(6,G.wait>0&&G.ok?G.got-1:G.got); return MLEN[k]+(k>2?Math.sin(G.time*2)*(k>5?5:8):0); }, speed(){ return (100+G.got*9)*kid(); },
+    step(dt){ if(G.wait>0) { G.time-=dt; if((G.wait-=dt)<=0) { G.len=0; if(G.got>=METRES.length) return win(); } return; }
       say(METRES[G.got]+': дръж и пусни!'); if(G.hold) { const a=G.len; G.len+=this.speed()*dt; if(Math.floor(a/10)!==Math.floor(G.len/10)) note(300+G.len*4,0,.03,'square',.09); if(G.len>153) this.up(); } },
     down(){ if(!(G.wait>0)) { G.hold=1; G.len=0; } },
     up(){ if(!G.hold) return; G.hold=0; if(G.len<6) { G.len=0; return; }                                     // a mere touch does not count
-      if(Math.abs(G.len-MLEN[G.got])<=this.zone()) { good(14+G.len,78,G.got); G.got++; G.ok=1; G.wait=.7; } else { G.ok=0; G.wait=.7; hit(); } },
-    draw(T,f){ man(100,f,T,false,worn(true)); const y=62, k=G.wait>0&&G.ok?G.got-1:G.got, z=14+MLEN[Math.min(k,6)], w=this.zone();
+      if(Math.abs(G.len-this.goal())<=this.zone()) { good(14+G.len,78,G.got); G.got++; G.ok=1; G.wait=.7; } else { G.ok=0; G.wait=.7; hit(); } },
+    draw(T,f){ man(100,f,T,false,worn(true)); const y=62, z=Math.round(14+this.goal()), w=Math.round(this.zone());
       B(5,y-14,170,52,5,'#12006b'); B(7,y-12,166,48,4,'#fff6e6'); for(let i=0;i<=15;i++) R(14+i*10,y+24,1,i%5?4:8,'#12006b');
       const c=Math.floor(T*3)%2?'#1fe000':'#0fb000'; R(z-w,y-9,2*w+1,3,c); R(z-w,y+20,2*w+1,3,c); R(z-w,y-9,3,32,c); R(z+w-2,y-9,3,32,c);
       const l=Math.round(G.len); R(13,y-1,l+2,16,'#12006b'); R(14,y,l,14,'#ffd21e'); for(let i=5;i<l;i+=5) R(14+i,y,1,i%10?4:8,'#12006b'); R(13+l,y-4,4,22,'#c4cce0'); B(3,y-3,13,20,4,'#e6001f');
@@ -466,11 +466,11 @@ const GAME={
       for(let i=0;i<STEPS;i++) { R(46+i*8,29,6,6,'#12006b'); R(47+i*8,30,4,4,i<G.got?'#1fe000':'#fff'); } },
     idle(T,f,done,talk){ cat(116,f-3,done?'grumpy':'smug',T,talk); if(done) pullover(116,f-3); else { yarn(70,f-9,9,YC[4]); for(const q of [0,1]) { L(58+q*24,f-30,72-q*4,f-8,'#12006b',4); L(59+q*24,f-29,73-q*4,f-8,'#d59a4a',2); } } mini(28,f-2,T,false,done); } },
   8:{ start(){ G.at=[0,1,2]; G.b=Math.floor(Math.random()*3); this.round(); },            // at[i]: where thimble i stands; the button is under thimble b
-    round(){ G.st='show'; G.wait=1.15; G.left=[3,4,5,7][G.got]; G.sw=null; G.pickd=-1; },
+    round(){ G.st='show'; G.wait=1.15; G.left=[5,7,9,11][G.got]; G.sw=null; G.pickd=-1; },
     step(dt,s){ say(G.st==='pick'?s.hint[1]:G.st==='end'?(G.ok?'Точно там!':'Не беше там...'):s.hint[0]);
       if(G.st==='show'||G.st==='end') { if((G.wait-=dt)<=0) { if(G.st==='show') G.st='mix'; else { if(G.ok) G.got++; if(G.got>=HIDES) return win(); this.round(); } } }
       else if(G.st==='mix') { if(!G.sw) { if(!G.left) { G.st='pick'; return; } G.left--; const a=Math.floor(Math.random()*3), c=(a+1+Math.floor(Math.random()*2))%3; G.sw=[a,c,0]; note(500,0,.09,'triangle',.25,800); }
-        G.sw[2]+=dt/([.46,.38,.32,.28][G.got]/kid()); if(G.sw[2]>=1) { const [a,c]=G.sw; [G.at[a],G.at[c]]=[G.at[c],G.at[a]]; G.sw=null; } } },
+        G.sw[2]+=dt/([.38,.31,.27,.24][G.got]/kid()); if(G.sw[2]>=1) { const [a,c]=G.sw; [G.at[a],G.at[c]]=[G.at[c],G.at[a]]; G.sw=null; } } },
     down(x,y){ if(G.st!=='pick'||y<40||y>this.y()+30) return; const p=x<62?0:x<118?1:2, i=G.at.indexOf(p); G.pickd=i; G.st='end'; G.wait=.95; G.ok=i===G.b; if(G.ok) good(LX[p],this.y(),G.got); else hit(); },
     key(k){ if(k>='1'&&k<='3') this.down(LX[k-1],this.y()); }, y(){ return Math.round(24+(fl()-120-24)*.72+22); },
     draw(T,f){ dog(124,f+42,T,false); mini(32,f-2,T,false); const y=this.y(); B(5,y-52,170,66,6,'#12006b'); B(7,y-50,166,62,5,'#c98a3c'); for(let i=0;i<5;i++) R(9,y-42+i*12,162,1,'#a86f2a');
@@ -479,17 +479,17 @@ const GAME={
         if(up>0&&i===G.b) button(x,yy-10); thimble(x,yy-Math.round(up*20)); });
       for(let i=0;i<HIDES;i++) { E(136+i*11,33,4,4,'#12006b'); E(136+i*11,33,3,3,i<G.got?'#1fe000':'#fff'); } },
     idle(T,f,done,talk){ dog(116,f-3,T,talk); mini(28,f-2,T,false,done); if(done) button(50,f-56,8); else { thimble(68,f-2); } } },
-  9:{ start(){ G.rolls=[]; G.w=66; G.cx=90; G.next=0; G.a=-1.57; G.fall=null; },
+  9:{ start(){ G.rolls=[]; G.w=58; G.cx=90; G.next=0; G.a=-1.57; G.fall=null; },
     x(){ return 90+Math.sin(G.a)*56; },
-    step(dt){ if(G.fall) { G.fall.y+=170*dt; G.fall.x+=G.fall.v*dt; if(G.fall.y>H) G.fall=null; } if(G.next>0) { G.next-=dt; return; } G.a+=dt*(1.8+G.got*.11)*kid(); },
+    step(dt){ if(G.fall) { G.fall.y+=170*dt; G.fall.x+=G.fall.v*dt; if(G.fall.y>H) G.fall=null; } if(G.next>0) { G.next-=dt; return; } G.a+=dt*(2.1+G.got*.1)*kid(); },
     down(){ if(G.next>0) return; const x=this.x(), d=x-G.cx, w=G.w-Math.abs(d), y=fl()-60-G.got*9; G.next=.3;
       if(w<9) { G.fall={x,y,w:G.w,v:d>0?40:-40}; if(hit()) return; G.w=Math.max(G.w,30); return; }
-      const neat=Math.abs(d)<=2.5; if(!neat) { G.fall={x:d>0?G.cx+G.w/2+d/2:G.cx-G.w/2+d/2,y,w:Math.abs(d),v:d>0?30:-30}; G.cx+=d/2; G.w=w; } else G.w=Math.min(66,G.w+3);
+      const neat=Math.abs(d)<=2; if(!neat) { G.fall={x:d>0?G.cx+G.w/2+d/2:G.cx-G.w/2+d/2,y,w:Math.abs(d),v:d>0?30:-30}; G.cx+=d/2; G.w=w; } else G.w=Math.min(58,G.w+3);
       G.rolls.push([G.cx,G.w]); G.got++; good(G.cx,y,neat?G.got+6:G.got); G.a=G.got%2?1.57:-1.57; if(G.got>=ROLLS) win(); },
     key(k){ if(k===' '||k==='Enter') this.down(); },
     pile(f){ G.rolls.forEach(([x,w],i)=>roll(x,f-60-i*9,w,i)); },
     draw(T,f){ man(90,f+58,T,false,worn(false)); this.pile(f); const y=f-60-G.got*9-(G.next>0?0:7); if(!(G.next>0)) { roll(this.x(),y,G.w,G.got); L(this.x(),24,this.x(),y-9,'#12006b'); } if(G.fall) roll(G.fall.x,G.fall.y,Math.max(3,G.fall.w),Math.max(0,G.got-1));
-      for(let i=0;i<ROLLS;i++) { R(92+i*8,29,6,6,'#12006b'); R(93+i*8,30,4,4,i<G.got?'#1fe000':'#fff'); } },
+      for(let i=0;i<ROLLS;i++) { R(80+i*8,29,6,6,'#12006b'); R(81+i*8,30,4,4,i<G.got?'#1fe000':'#fff'); } },
     idle(T,f,done,talk){ if(done) { man(90,f+58,T,talk,worn(false)); this.pile(f); } else { man(112,f-(H>315?26:0),T,talk,worn(true)); R(0,f,W,40,'#12006b'); for(let i=0;i<4;i++) roll(30+i%2*4,f-3-i*9,48,i); } } }
 };
 
