@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Супер оферта</title>
-<meta name="claude:search" content="A tap-through animated greeting card in Bulgarian, styled like a 90s teleshopping advert in loud pixel art. A grumpy orange and white cat and a happy tan dog present, noisy work apps pop up with notification sounds, then a nine-level sewing and knitting mini game starts, and the prize is a flashing sewing class voucher and a joke small-print disclaimer. Each tap moves to the next scene.">
+<meta name="claude:search" content="A tap-through animated greeting card in Bulgarian, styled like a 90s teleshopping advert in loud pixel art. A grumpy orange and white cat and a happy tan dog present, noisy work apps pop up with notification sounds, then a menu of nine sewing and knitting mini games opens, five levels each with a star rating, and the prize is a flashing sewing class voucher and a joke small-print disclaimer. Each tap moves to the next scene.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <style>
@@ -29,8 +29,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 #pick canvas{position:static;display:block}
 #pick button:focus-visible{outline:3px solid #e6001f;outline-offset:2px}
 #promo{position:absolute;display:grid;place-items:center;text-align:center;width:calc(var(--u)*44);height:calc(var(--u)*44);background:#e6001f;color:#ffee00;font:calc(var(--u)*5.6)/1.35 var(--big);left:calc(var(--u)*2);transform:rotate(-12deg);clip-path:polygon(50% 0,61% 14%,78% 6%,80% 24%,98% 27%,90% 44%,100% 58%,85% 67%,86% 86%,68% 84%,56% 100%,43% 87%,25% 95%,21% 77%,3% 73%,11% 56%,0 42%,16% 33%,15% 14%,34% 16%)}
-#next{position:absolute;left:0;right:0;bottom:calc(var(--u)*17);min-height:0;height:calc(var(--u)*16);border:0;background:#12006b;color:#fff;font:calc(var(--u)*7)/1 var(--big);cursor:pointer}
-#next:focus-visible,#mute:focus-visible{outline:3px solid #0ff;outline-offset:-3px}
+#next{position:absolute;left:0;width:100%;bottom:calc(var(--u)*17);min-height:0;height:calc(var(--u)*16);border:0;background:#12006b;color:#fff;font:calc(var(--u)*7)/1 var(--big);cursor:pointer}
+#home{position:absolute;left:0;top:0;height:calc(var(--u)*22);min-width:44px;padding:0 calc(var(--u)*5);border:0;background:#ffee00;color:#12006b;font:calc(var(--u)*6)/1 var(--big);cursor:pointer}
+#next.still{animation:none;cursor:default}
+#acts{position:absolute;left:0;bottom:calc(var(--u)*17);width:calc(var(--u)*66);height:calc(var(--u)*16);display:grid;grid-template-columns:29fr 36fr;gap:calc(var(--u)*1)}
+#acts button{padding:0;border:0;background:#ffee00;color:#12006b;font:calc(var(--u)*6)/1 var(--big);cursor:pointer}
+#tv.won #next{left:calc(var(--u)*66);width:calc(var(--u)*114)}
+/* one star is a 13 x 13 pixel canvas */
+.star{position:static;width:calc(var(--u)*13);height:calc(var(--u)*13)}
+#stars{display:flex;justify-content:center;gap:calc(var(--u)*3);margin-bottom:calc(var(--u)*3)}
+#stars:empty{display:none}
+#stars .star{animation:pop .5s steps(5) backwards}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.5)}}
+#menu{position:absolute;inset:calc(var(--u)*29) calc(var(--u)*6) calc(var(--u)*37);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*4);text-align:center}
+#menu p{margin:0;padding:calc(var(--u)*3);background:#fff;border:calc(var(--u)*2) solid #12006b;font-size:calc(var(--u)*6);line-height:1.4;text-wrap:balance}
+#menu button{border:calc(var(--u)*2) solid #12006b;background:#fff;color:#12006b;box-shadow:calc(var(--u)*2) calc(var(--u)*2) 0 #12006b;font:calc(var(--u)*5.5)/1 var(--big);cursor:pointer}
+#games{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*4)}
+#games button{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.5);padding:calc(var(--u)*1.5) 0}
+#games button.done{background:#fff3a8}
+#games .ic{position:static;width:calc(var(--u)*44);height:calc(var(--u)*30)}
+#games span,#levels span{display:flex;align-items:center;gap:calc(var(--u)*2)}
+#levels{display:grid;gap:calc(var(--u)*5)}
+#levels button{display:flex;align-items:center;justify-content:space-between;height:calc(var(--u)*25);padding:0 calc(var(--u)*8);font-size:calc(var(--u)*8)}
+#levels button:disabled{background:#c9cfe0;color:#5d6484;cursor:default}
+#next:focus-visible,#mute:focus-visible,#home:focus-visible,#acts button:focus-visible,#menu button:focus-visible{outline:3px solid #0ff;outline-offset:-3px}
 #tick{position:absolute;inset:auto 0 0;height:calc(var(--u)*17);background:#ffee00;overflow:hidden;white-space:nowrap;font:calc(var(--u)*7)/calc(var(--u)*17) var(--big);color:#e6001f}
 #tick span{display:inline-block;animation:run 16s linear infinite}
 @keyframes run{to{transform:translateX(-50%)}}
@@ -44,7 +66,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 .jump{animation:jm .8s steps(3) infinite alternate}
 @keyframes jm{to{transform:scale(1.07) rotate(-2deg)}}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.flash,.jump,#tick span{animation:none}}
+@media(prefers-reduced-motion:reduce){.flash,.jump,#tick span,#stars .star{animation:none}}
 </style>
 </head>
 <body>
@@ -52,16 +74,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
   <canvas id="c" aria-hidden="true"></canvas>
   <div id="top">ТЕЛЕШОП!</div>
   <button id="mute" type="button" aria-pressed="false">ЗВУК</button>
-  <p id="say"></p>
+  <button id="home" type="button" hidden></button>
+  <p id="say"><span id="stars" role="img"></span><span id="txt"></span></p>
   <div id="badge" hidden></div>
   <div id="name" hidden></div>
   <div id="promo" hidden>САМО<br>ДНЕС!</div>
   <div id="pick" hidden></div>
+  <section id="menu" hidden></section>
   <section id="v" hidden>
     <h1 class="jump"><span>личен</span>КУРс</h1>
     <p id="vt"></p>
   </section>
   <button id="next" type="button" class="flash">Натисни екрана &gt;&gt;</button>
+  <div id="acts" hidden><button type="button" data-act="again">ПАК</button><button type="button" data-act="levels">НИВА</button></div>
   <div id="tick" aria-hidden="true"><span id="tk"></span></div>
 </main>
 <script>
@@ -77,30 +102,46 @@ const SCENES = [
   {id:'app',  app:'ring',    who:'cat', bg:['#00e0ff','#00b4f0'], name:'RingCentral',      text:ALARM},
   {id:'me',   bg:['#ff8ad0','#ff66bd'], text:'За твое щастие оплешивяващият ти годеник от време на време те слуша и знае, че искаш да си ползваш ръцете, без да гледаш екрани\u00a0:)'},
   {id:'hero', bg:['#a020ff','#7a00e0'], text:'Но нека първо тестваме твоите съществуващи умения! Победи игричките и виж какво те чака накрая.'},
+  {id:'menu', bg:['#00c2b8','#00a89f'], text:''},
+  // text opens level 1, more opens levels 2 to 5; won closes levels 1 and 5, PRAISE the others
   // lost: shown when the hearts run out, then the level starts again a little easier
-  {id:'game', lvl:1, bg:['#ffb3d9','#ff9ccd'], text:'Котинга се заигра с кълбетата прежда и прави каквото правят котетата. Ще успееш ли да уловиш достатъчно, за да му направим шалче?', hint:['<< Мести кошницата >>','Кълбета – да! Чаши – не!'],
+  {id:'game', lvl:1, name:'Кълбета', bg:['#ffb3d9','#ff9ccd'], text:'Котинга се заигра с кълбетата прежда и прави каквото правят котетата. Ще успееш ли да уловиш достатъчно, за да му направим шалче?', hint:['<< Мести кошницата >>','Кълбета – да! Чаши – не!'],
+    more:['Котинга си наля кафенце. Внимавай, чашите стават повече!','Котинга се развихри! Кълбетата падат по-бързо.','Сега ги подхвърля с фалц! Кълбетата вече се люлеят.','Котинга пусна целия склад! Дръж здраво кошницата!'],
     won:'Е, браво бе! Виж го колко е доволен с новото си шалче.', lost:'Котинга спечели този рунд. Хайде пак!'},
-  {id:'game', lvl:2, bg:['#8fe8ff','#6fdcff'], text:'Кучонито си скъса повода, как ще го разходим сега? Де да имаше какво да направим...', hint:'Натисни в зеленото!',
+  {id:'game', lvl:2, name:'Повод', bg:['#8fe8ff','#6fdcff'], text:'Кучонито си скъса повода, как ще го разходим сега? Де да имаше какво да направим...', hint:'Натисни в зеленото!',
+    more:['Кучонито пак дръпна. Този път зеленото мърда накрая!','Иглата ускорява, а зеленото мърда все по-рано.','Кучонито видя катерица! Поводът иска здрав шев.','Десет катерици! Зеленото мърда от първия бод.'],
     won:'Айде на разходка! Той обещава, че няма да се повтори... (Със сигурност ще се повтори.)', lost:'Ох, конецът се скъса! Кучонито още чака. Хайде пак!'},
-  {id:'game', lvl:3, bg:['#ffe66b','#ffd93b'], text:'Смотаният ти годеник пак иска да излезе с оная грозна блуза... Няма да му позволиш да те излага пред хората, нали?', memo:'Запомни визията!', hint:['Какъв цвят беше?','Какъв десен беше?','Какво имаше на главата?'], free:['Сега ти! Избери цвят','Избери десен','Нещо за главата'],
+  {id:'game', lvl:3, name:'Визия', bg:['#ffe66b','#ffd93b'], text:'Смотаният ти годеник пак иска да излезе с оная грозна блуза... Няма да му позволиш да те излага пред хората, нали?', memo:'Запомни визията!', hint:['Какъв цвят беше?','Какъв десен беше?','Какво имаше на главата?'], free:['Сега ти! Избери цвят','Избери десен','Нещо за главата'],
+    more:['Две визии не стигат. Сега запомни цели три!','Той вече се преоблича по-бързо. Гледай внимателно!','Четири визии за една вечер! Все едно е Седмица на модата.','Финално ревю: пет визии и почти никакво време за гледане!'],
     won:'Добре, че си ти, за да не го помислят за бездомен. Готов е за Милано... или поне за до магазина.', lost:'О, не! Той пак посяга към грозната блуза. Хайде пак!'},
-  {id:'game', lvl:4, bg:['#c9a0ff','#b98af5'], text:'Котинга се скри в кошниците с прежда и мисли, че никой не го вижда. Гъделичкай го всеки път, щом си покаже главата!', hint:['Гъделичкай котинга!','Не пипай игленика!'],
+  {id:'game', lvl:4, name:'Гъдел', bg:['#c9a0ff','#b98af5'], text:'Котинга се скри в кошниците с прежда и мисли, че никой не го вижда. Гъделичкай го всеки път, щом си покаже главата!', hint:['Гъделичкай котинга!','Не пипай игленика!'],
+    more:['Котинга се преструва, че не му е харесало. Още малко гъдел!','Котинга стана по-бърз, а игленикът се пъха навсякъде.','Котинга тренира нинджа умения. Сръчни пръстчета!','Котинга е неуловим! Почти. Покажи му кой е шефът.'],
     won:'Предаде се! Мърка от удоволствие, но никога няма да си признае. Само се пази от ноктаците.', lost:'Котинга се измъкна. Хайде пак!'},
-  {id:'game', lvl:5, bg:['#b6f28a','#9fe870'], text:'Кучонито иска ново яке, защото изяде старото. Изрежи плата точно по тебеширената линия!', hint:['Следвай линията!'],
+  {id:'game', lvl:5, name:'Кройка', bg:['#b6f28a','#9fe870'], text:'Кучонито иска ново яке, защото изяде старото. Изрежи плата точно по тебеширената линия!', hint:['Следвай линията!'],
+    more:['Сега и панталонки! Линията е малко по-дълга.','Кучонито иска джобове. Завоите стават по-остри!','Вечерно сако за кучешка опера. Линията е тънка, дръж ръката!','Бална рокля за куче. Не питай, просто режи!'],
     won:'Кройка като от Париж! Кучонито вече пита има ли и шапка към якето.', lost:'Опа, накриво! Кучонито гледа с кравешките си очички. Хайде пак!'},
-  {id:'game', lvl:6, bg:['#ffb27a','#ff9f5c'], text:'Годеникът ти твърди, че е размер М. Вземи метъра и провери! Дръж екрана и пусни, щом метърът стигне зеленото.', hint:['Дръж и пусни!'],
+  {id:'game', lvl:6, name:'Мерки', bg:['#ffb27a','#ff9f5c'], text:'Годеникът ти твърди, че е размер М. Вземи метъра и провери! Дръж екрана и пусни, щом метърът стигне зеленото.', hint:['Дръж и пусни!'],
+    more:['След обяда мерките са други. Егото вече не стои мирно!','Годеникът ти диша, докато го мериш. Зеленото мърда!','Сега си глътна корема. Метърът е бърз, а той мърда!','Той танцува, докато го мериш! Всичко мърда!'],
     won:'Мерките са взети! Всичко е М, само егото е XXL.', lost:'Глътна корема и обърка всичко. Хайде пак!'},
-  {id:'game', lvl:7, bg:['#ff9ab0','#ff8098'], text:'На Котинга шалчето вече не му стига, иска и пуловер! Плети в ритъм: натисни всяко кълбо, щом стигне кръгчето.', hint:['Плети в ритъм!'],
+  {id:'game', lvl:7, name:'Плетене', bg:['#ff9ab0','#ff8098'], text:'На Котинга шалчето вече не му стига, иска и пуловер! Плети в ритъм: натисни всяко кълбо, щом стигне кръгчето.', hint:['Плети в ритъм!'],
+    more:['Пуловерът иска и ръкави. Още няколко реда!','Котинга потропва с лапа: по-бързо!','Котинга поръча и чорапки. Четири броя, разбира се!','Цял гардероб за зимата! Плети като баба на кафе!'],
     won:'Пуловерът е готов! Котинга е трогнат до сълзи. Просто не му личи.', lost:'Изпусна бримка и всичко се разплете. Хайде пак!'},
-  {id:'game', lvl:8, bg:['#7ff0e0','#60e4d2'], text:'Кучонито намери любимото ти копче и го скри под един напръстник. Гледай внимателно, той е професионалист!', hint:['Гледай копчето!','Къде е копчето?'],
+  {id:'game', lvl:8, name:'Копче', bg:['#7ff0e0','#60e4d2'], text:'Кучонито намери любимото ти копче и го скри под един напръстник. Гледай внимателно, той е професионалист!', hint:['Гледай копчето!','Къде е копчето?'],
+    more:['Кучонито се упражнява. Сега размества повече пъти!','Кучонито гледа клипчета с фокуси. Вече е по-бърз!','Кучонито си сложи цилиндър и пелерина. Не мигай!','Голямото шоу на Кучонито! Пет рунда, нула милост.'],
     won:'Копчето е спасено! Кучонито се кълне, че само си го е пазил за после.', lost:'Кучонито те изигра, ама виж го колко е горд. Хайде пак!'},
-  {id:'game', lvl:9, bg:['#ffd76b','#ffca3b'], text:'Последно ниво! Годеникът ти предложи да носи платовете. Тури му ги на главата, без да ги изпуснеш!', hint:['Натисни, за да пуснеш!'],
+  {id:'game', lvl:9, name:'Платове', bg:['#ffd76b','#ffca3b'], text:'Годеникът ти предложи да носи платовете. Тури му ги на главата, без да ги изпуснеш!', hint:['Натисни, за да пуснеш!'],
+    more:['Отбихте се до магазина само за един плат. Да, да...','Имаше намаление! Платовете са повече и по-бързи.','Топовете са по-тесни, а вратът му вече пука.','Целият магазин е на главата му! Само не дишай!'],
     won:'Всички платове са горе! Вратът му ще го помни дълго, но той е много горд с теб.', lost:'Платовете се разхвърчаха, а годеникът изчезна някъде отдолу. Хайде пак!'},
   {id:'win',  bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'Успя! Не знам как, но го направи. Ти си истинска вълшебница! А сега – голямата награда!'},
   {id:'gift', bg:['#ff0040','#ff9000','#ffee00','#1fe000','#00c8ff','#a020ff'], text:'За такава хубава девойка – малко практика по шев и кройка!'},
   {id:'fine', bg:['#00c2b8','#00a89f'], text:'За повече информация обърнете се към годеника си. Вече му казахте „да“, така че няма връщанки. Ако не искате да звънкате по телефони, може и той да звънне вместо вас. Стандартните гушки и целувки се приемат като заплащане за тази допълнителна услуга.'}
 ];
 const TICKER = 'САМО ДНЕС! *** НЕ СЕ ПРОДАВА В МАГАЗИНИТЕ! *** НЕВЕРОЯТНО, НО ФАКТ! *** И ТОВА НЕ Е ВСИЧКО! *** ';
+// closing words for levels 2 to 4, by stars won
+const PRAISE = {3:'Без нито една грешка! Да не си машина?', 2:'Почти идеално! Само една грешчица.', 1:'Мина на косъм, но се брои! Пробвай пак за повече звезди.'};
+// difficulty, levels 1 to 5 of each game: how much is needed to win, and how fast it goes
+const NEED = {1:[10,13,15,18,22], 2:[5,7,8,10,12], 3:[2,3,3,4,5], 4:[10,14,18,20,24], 5:[800,1050,1250,1500,1800], 6:[4,5,6,7,8], 7:[10,14,16,20,26], 8:[2,3,4,4,5], 9:[7,9,12,14,15]};
+const PACE = {1:[.8,.9,1,1.1,1.2], 2:[.8,.9,1,1.12,1.25], 3:[.8,1,1.15,1.35,1.5], 4:[.8,.9,1,1.07,1.15], 5:[.8,.9,1,1.08,1.15], 6:[.75,.85,.95,1.05,1.12], 7:[.8,.9,1,1.1,1.22], 8:[.76,.9,1,1.15,1.3], 9:[.8,.9,1,1.1,1.2]};
 /* ================================================== */
 
 const $ = i => document.getElementById(i), W = 180;
@@ -308,7 +349,7 @@ function leash(floor,fixed){                 // from her hand to the dog's colla
   for(const [x,y] of [[59,floor-7],[82,floor-33]]) for(let i=0;i<4;i++) L(x,y,x+(x<70?5:-5),y-5+i*3,i%2?LEAD:'#12006b'); }
 const UGLY={c:'#8b8a3e',p:()=>(a,b)=>{ const e=(x,y,r)=>(a-x)**2+(b-y)**2<r*r; return e(24,40,5)||e(66,30,4)?'#5a3a1c':e(80,46,6)?((a+b)%4<2?'#c9b48a':'#7a5b30'):Math.abs((a%16)-8)+b%22<9?'#c65a1e':b%22===11?'#6a2f6e':'#8b8a3e'; }};   // that blouse
 function mug(x,y){ E(x+8,y,5,5,'#12006b'); E(x+8,y,2,2,'#ffb3d9'); B(x-8,y-9,16,18,3,'#12006b'); B(x-6,y-7,12,14,2,'#fff'); R(x-6,y-2,12,4,'#e6001f'); R(x-6,y-7,12,2,'#6b3a1a'); }
-// what the fiance wears in level 3
+// what the fiance wears in game 3
 const COL3=[['Червено','#e6001f'],['Синьо','#2456d6'],['Жълто','#ffb800'],['Розово','#ff4fa3']];
 const mix=(c,k)=>{ const v=parseInt(c.slice(1),16),f=s=>Math.max(0,Math.min(255,Math.round((v>>s&255)*k))); return '#'+[16,8,0].map(s=>f(s).toString(16).padStart(2,'0')).join(''); };
 const HS=['01010','11111','11111','01110','00100'];
@@ -348,6 +389,7 @@ function draw(now){
   }
   if (s.id==='hero') { for(let i=0;i<7;i++) yarn((i*53+20)%170,Math.round(floor-((T*24+i*61)%(H-20))),7+i%3*2,YC[i%5],T+i); her(88,floor-6,T,typed<line.length); }
   if (s.id==='win') { for (const b of bits) R(b.x+Math.sin(T*2+b.o)*5,calm?b.o%H:(T*b.s+b.o)%H,3,3,b.c); her(88,floor-30,T,typed<line.length,true); }
+  if (s.id==='menu') for(let i=0;i<7;i++) yarn((i*53+20)%170,Math.round(floor-((T*16+i*61)%(H-20))),7+i%3*2,YC[i%5],T+i);
   if (s.id==='game') drawGame(s,T,floor);
   if (s.id==='fine') {
     const done=typed>=line.length;
@@ -384,16 +426,19 @@ function sound(s){
   if (s.id==='me') [523,659,784,1047].forEach((f,i)=>note(f,i*.1,.3,'triangle',.4));
   if (s.id==='hero') [392,523,659,784,1047].forEach((f,i)=>note(f,i*.08,.16,'square',.2));
   if (s.id==='win') [523,523,523,698,880,784,698,784,1047].forEach((f,i)=>note(f,i*.12,i===8?.8:.12,'square',.24));
+  if (s.id==='menu') [659,880].forEach((f,i)=>note(f,i*.08,.1,'square',.15));
   if (s.id==='game') [null,meow,()=>{bark(0);bark(.24);},()=>[523,659,784].forEach((f,i)=>note(f,i*.1,.3,'triangle',.4))][(s.lvl-1)%3+1]();
   if (s.id==='gift') { [392,523,659,784].forEach((f,i)=>note(f,i*.1,.12,'square',.25)); note(1047,.4,.6,'square',.25); note(1319,.4,.6,'square',.18);
     setTimeout(()=>{ if(SCENES[n].id!=='gift')return; tune(); loop=setInterval(()=>document.hidden||tune(),TUNE.length*140); },1100); }
 }
 
-/* ---------- mini game: three hearts a level; every retry is a bit easier and has one heart more ---------- */
-/* ---------- levels 4 to 9: each has start, step, draw, and what a press does ---------- */
-let style=null;                               // the look she designed in level 3; he keeps wearing it
+/* ---------- mini game: three hearts a level; every lost heart costs a star; every retry is a bit easier and has one heart more ---------- */
+/* ---------- games 4 to 9: each has start, step, draw, and what a press does ---------- */
+let style=null;                               // the look she designed in game 3; he keeps wearing it
 const worn = hat => { const o=style?outfit(style):null; return o&&!hat?{...o,h:null}:o; };
-const kid = () => 1-ease()*.08, fl = () => H-33, good = (x,y,k) => { G.pop.push({x,y,t:0}); note(620+k*40,0,.08); note(930+k*40,.07,.14); };
+const LEVELS=5, by = a => a[lv-1], need = () => by(NEED[SCENES[n].lvl]), pace = () => by(PACE[SCENES[n].lvl]), prog = () => Math.min(1,G.got/need());   // lv: the level being played
+const bar = q => { R(88,29,88,8,'#12006b'); R(89,30,86,6,'#fff'); R(89,30,86*Math.min(1,q),6,'#1fe000'); if(need()<30) for(let i=1;i<need();i++) R(89+86*i/need(),30,1,6,'#12006b'); };
+const kid = () => pace()*(1-ease()*.08), fl = () => H-33, good = (x,y,k) => { G.pop.push({x,y,t:0}); note(620+k*40,0,.08); note(930+k*40,.07,.14); };
 const say = t => { if($('next').textContent!==t) $('next').textContent=t; };
 function kitty(x,y,mood){                     // a small cat head
   for(const s of [-1,1]) { P([[x+s*14,y],[x+s*15,y-19],[x+s*2,y-10]],K); P([[x+s*12,y-1],[x+s*13,y-15],[x+s*4,y-9]],s<0?WH:O); }
@@ -409,39 +454,39 @@ function thimble(x,y){ P([[x-14,y-34],[x+15,y-34],[x+20,y],[x-19,y]],'#12006b');
 function pullover(x,y){ F(x,y-26,44,41,(a,c)=>c<-17||c>19?0:Math.abs(a)>41-Math.abs(c)*.1||c<-15||c>17?'#12006b':((c+30)%10<5?((a+90)%6<3&&(c+30)%5<2?'#fff':'#ff2a9d'):((a+90)%6<3?'#7a3be0':'#8f55f0'))); heart(x-7,y-32,'#ffee00',2); }
 function jacket(x,y){ F(x,y-32,41,34,(a,c)=>c>20||c<-26?0:Math.abs(a)>38||c>17||Math.abs(a)<1?'#12006b':((a+80)%16<3&&(c+60)%12<3)?'#ffee00':'#2f7bff'); for(const q of [-14,0]) button(x+7,y-34+q+8,4); }
 const roll = (x,y,w,i) => { R(x-w/2-1,y-9,w+2,10,'#12006b'); const c=YC[i%5], p=PAT[i%3][1](c); BP(Math.round(x-w/2),y-8,Math.round(w),8,0,(a,b)=>b<1?mix(c,1.3):p(a,b+i)); };
-const STEPS=16, METRES=['Ръкав','Талия','Врат','Рамене','Крачол','Глава','Его'], MLEN=[62,96,48,112,84,56,146], TUNE7=[0,2,4,2,5,4,2,0,4,5,7,5,4,2,4,0], ROLLS=12, HIDES=4, TICKLES=18;
-const chalk = d => 90+Math.sin(d/33)*34+Math.sin(d/15.5)*8, CUT=1250;
+const METRES=['Ръкав','Талия','Врат','Рамене','Крачол','Глава','Ханш','Его'], MLEN=[62,96,48,112,84,56,124,146], TUNE7=[0,2,4,2,5,4,2,0,4,5,7,5,4,2,4,0];
+const chalk = d => 90+Math.sin(d/33)*by([22,28,33,36,38])+Math.sin(d/15.5)*by([3,6,8,8,9]);
 const LX=[34,90,146], shelfY = r => fl()-24-(2-r)*(fl()-24-80)/2;
 const GAME={
   4:{ start(){ G.pops=[]; G.next=.4; G.duds=0; },
     step(dt,s){ say(s.hint[Math.floor(G.time/2.5)%2]);
-      if((G.next-=dt)<0) { G.next=(.55-G.got*.011)/kid(); const free=[0,1,2,3,4,5,6,7,8].filter(i=>i!==G.lastI&&!G.pops.some(p=>p.i===i)), i=free[Math.floor(Math.random()*free.length)], dud=G.time>1&&!G.duds&&Math.random()<.55; G.duds=dud?1:0; G.lastI=i;
-        G.pops.push({i,dud,t:0,d:(.86-G.got*.014)/kid()}); note(dud?300:760,0,.07,'triangle',.2,dud?240:980); }
+      if((G.next-=dt)<0) { G.next=(.55-prog()*.2)/kid(); const free=[0,1,2,3,4,5,6,7,8].filter(i=>i!==G.lastI&&!G.pops.some(p=>p.i===i)), i=free[Math.floor(Math.random()*free.length)], dud=G.time>1&&!G.duds&&Math.random()<by([.3,.42,.55,.6,.65]); G.duds=dud?1:0; G.lastI=i;
+        G.pops.push({i,dud,t:0,d:(.86-prog()*.25)/kid()}); note(dud?300:760,0,.07,'triangle',.2,dud?240:980); }
       for(const p of G.pops) { p.t+=dt; if(p.ok) p.ok+=dt; else if(p.t>p.d&&!p.dud) { p.gone=1; if(hit()) return; } }
       G.pops=G.pops.filter(p=>!p.gone&&(p.ok?p.ok<.4:p.t<=p.d)); },
     down(x,y){ const p=G.pops.filter(p=>!p.ok).find(p=>Math.abs(LX[p.i%3]-x)<29&&y>shelfY(Math.floor(p.i/3))-42&&y<shelfY(Math.floor(p.i/3))+22); if(!p) return;
-      if(p.dud) { p.t=9; hit(); return; } p.ok=.01; G.got++; good(LX[p.i%3],shelfY(Math.floor(p.i/3))-20,G.got); if(G.got>=TICKLES) win(); },
+      if(p.dud) { p.t=9; hit(); return; } p.ok=.01; G.got++; good(LX[p.i%3],shelfY(Math.floor(p.i/3))-20,G.got); if(G.got>=need()) win(); },
     key(k){ if(k>='1'&&k<='9') this.down(LX[(k-1)%3],shelfY(Math.floor((k-1)/3))-10); },
     draw(T,f){ for(let i=0;i<9;i++) { const x=LX[i%3], y=Math.round(shelfY(Math.floor(i/3))), p=G.pops.find(p=>p.i===i);
         if(p) { const u=p.ok?1:Math.min(1,p.t/.13,Math.max(0,(p.d-p.t)/.13)), h=Math.round(y+16-u*27), w=p.ok?Math.round(Math.sin(p.ok*50)*2):0; g.save(); g.beginPath(); g.rect(0,24,W,y-8); g.clip(); p.dud?cushion(x,h+4):kitty(x+w,h,p.ok?'happy':''); g.restore(); if(p.ok) heart(x+15,y-32,'#ff2a4d'); }
         yarn(x-12,y+1,5,YC[i%5]); yarn(x+13,y+1,5,YC[(i+2)%5]); basket(x,y+2); }
-      for(let i=0;i<TICKLES;i++) { R(50+i*7,30,6,6,'#12006b'); R(51+i*7,31,4,4,i<G.got?'#1fe000':'#fff'); } },
+      bar(prog()); },
     idle(T,f,done,talk){ cat(116,f-3,done?'grumpy':'smug',T,talk); done?0:basket(116,f-17); mini(28,f-2,T,false,done); if(done) for(let i=0;i<3;i++) heart(66+i*6,f-60-(T*20+i*17)%50,'#ff2a4d'); } },
   5:{ start(){ G.d=0; G.x=G.tx=chalk(0); G.off=0; G.safe=1.2; G.trail=[]; },
-    step(dt){ const v=(78+G.d*.03)*kid(), m=300*dt, e=G.tx-G.x; G.d+=v*dt; G.x+=Math.max(-m,Math.min(m,e)); G.safe-=dt; G.trail.push([G.d,G.x]); while(G.trail.length&&G.trail[0][0]<G.d-80) G.trail.shift();
-      G.wide=9-G.d*.0012+ease()*1.5; const bad=Math.abs(G.x-chalk(G.d))>G.wide; G.off=bad?G.off+dt:Math.max(0,G.off-dt*2); if(!bad&&Math.floor(G.d/40)!==Math.floor((G.d-v*dt)/40)) note(1500,0,.03,'square',.06);
-      if(G.off>.16&&G.safe<0) { G.off=0; G.safe=1; if(hit()) return; } if(G.d>=CUT) win(); },
+    step(dt){ const v=(78+G.d/need()*38)*kid(), m=300*dt, e=G.tx-G.x; G.d+=v*dt; G.x+=Math.max(-m,Math.min(m,e)); G.safe-=dt; G.trail.push([G.d,G.x]); while(G.trail.length&&G.trail[0][0]<G.d-80) G.trail.shift();
+      G.wide=by([11,10,9,8.5,8])-G.d/need()*1.5+ease()*1.5; const bad=Math.abs(G.x-chalk(G.d))>G.wide; G.off=bad?G.off+dt:Math.max(0,G.off-dt*2); if(!bad&&Math.floor(G.d/40)!==Math.floor((G.d-v*dt)/40)) note(1500,0,.03,'square',.06);
+      if(G.off>.16&&G.safe<0) { G.off=0; G.safe=1; if(hit()) return; } if(G.d>=need()) win(); },
     key(k){ if(k==='ArrowLeft'||k==='ArrowRight') G.tx=Math.max(24,Math.min(156,G.tx+(k==='ArrowLeft'?-12:12))); },
     draw(T,f){ const sy=f-52, y0=42; R(12,y0-2,W-24,f-y0+2,'#12006b'); BP(14,y0,W-28,f-y0,0,(a,c)=>{ const q=c-Math.floor(G.d); return ((a+80)%16<3&&((q%24+24)%24<3))?'#ffee00':'#2f7bff'; });
-      const w=Math.round(G.wide||9); for(let y=y0;y<sy;y++) { const d=G.d+sy-y, x=Math.round(chalk(d)); if(d>CUT) { R(14,y,W-28,1,Math.floor(d/6)%2?'#fff':'#12006b'); continue; } R(x-w,y,2*w+1,1,'#7db2ff'); if(Math.floor(d/7)%2) R(x-1,y,3,1,'#fff'); }
+      const w=Math.round(G.wide||9); for(let y=y0;y<sy;y++) { const d=G.d+sy-y, x=Math.round(chalk(d)); if(d>need()) { R(14,y,W-28,1,Math.floor(d/6)%2?'#fff':'#12006b'); continue; } R(x-w,y,2*w+1,1,'#7db2ff'); if(Math.floor(d/7)%2) R(x-1,y,3,1,'#fff'); }
       for(const [d,x] of G.trail) R(x-2,sy+G.d-d,5,4,'#12006b');
       scissors(Math.round(G.x),sy+4,calm?2:Math.floor(T*8)%2*4); if(G.off>.03) spark(Math.round(G.x),sy-16,5,'#e6001f');
-      R(44,29,128,8,'#12006b'); R(45,30,126,6,'#fff'); R(45,30,126*Math.min(1,G.d/CUT),6,'#1fe000'); },
+      bar(G.d/need()); },
     idle(T,f,done,talk){ dog(116,f-3,T,talk); if(done) jacket(116,f-3); mini(28,f-2,T,false,done); if(!done) scissors(52,f-26,2); } },
   6:{ start(){ G.len=0; G.hold=0; G.wait=0; },
-    zone(){ return 8.6-G.got*.22+ease()*1.5; }, goal(){ const k=Math.min(6,G.wait>0&&G.ok?G.got-1:G.got); return MLEN[k]+(k>2?Math.sin(G.time*2)*(k>5?5:8):0); }, speed(){ return (100+G.got*9)*kid(); },
-    step(dt){ if(G.wait>0) { G.time-=dt; if((G.wait-=dt)<=0) { G.len=0; if(G.got>=METRES.length) return win(); } return; }
-      say(METRES[G.got]+': дръж и пусни!'); if(G.hold) { const a=G.len; G.len+=this.speed()*dt; if(Math.floor(a/10)!==Math.floor(G.len/10)) note(300+G.len*4,0,.03,'square',.09); if(G.len>153) this.up(); } },
+    part(){ const k=G.wait>0&&G.ok?G.got-1:G.got; return k>=need()-1?7:k; }, zone(){ return by([10.5,9.5,8.8,8.4,8])-prog()*1.4+ease()*1.5; }, goal(){ const k=this.part(); return MLEN[k]+((k===7?need()-1:k)>=by([99,4,3,2,0])?Math.sin(G.time*2)*(k===7?5:8):0); }, speed(){ return (100+prog()*50)*kid(); },
+    step(dt){ if(G.wait>0) { G.time-=dt; if((G.wait-=dt)<=0) { G.len=0; if(G.got>=need()) return win(); } return; }
+      say(METRES[this.part()]+': дръж и пусни!'); if(G.hold) { const a=G.len; G.len+=this.speed()*dt; if(Math.floor(a/10)!==Math.floor(G.len/10)) note(300+G.len*4,0,.03,'square',.09); if(G.len>153) this.up(); } },
     down(){ if(!(G.wait>0)) { G.hold=1; G.len=0; } },
     up(){ if(!G.hold) return; G.hold=0; if(G.len<6) { G.len=0; return; }                                     // a mere touch does not count
       if(Math.abs(G.len-this.goal())<=this.zone()) { good(14+G.len,78,G.got); G.got++; G.ok=1; G.wait=.7; } else { G.ok=0; G.wait=.7; hit(); } },
@@ -449,52 +494,52 @@ const GAME={
       B(5,y-14,170,52,5,'#12006b'); B(7,y-12,166,48,4,'#fff6e6'); for(let i=0;i<=15;i++) R(14+i*10,y+24,1,i%5?4:8,'#12006b');
       const c=Math.floor(T*3)%2?'#1fe000':'#0fb000'; R(z-w,y-9,2*w+1,3,c); R(z-w,y+20,2*w+1,3,c); R(z-w,y-9,3,32,c); R(z+w-2,y-9,3,32,c);
       const l=Math.round(G.len); R(13,y-1,l+2,16,'#12006b'); R(14,y,l,14,'#ffd21e'); for(let i=5;i<l;i+=5) R(14+i,y,1,i%10?4:8,'#12006b'); R(13+l,y-4,4,22,'#c4cce0'); B(3,y-3,13,20,4,'#e6001f');
-      for(let i=0;i<7;i++) { E(120+i*8,33,3,3,'#12006b'); E(120+i*8,33,2,2,i<G.got?'#1fe000':'#fff'); } },
+      bar(prog()); },
     idle(T,f,done,talk){ const y=f-(done||H>315?26:0); man(112,y,T,talk,worn(true)); for(const q of [-1,1]) { R(112+q*23-4,y-30,8,44,'#12006b'); R(112+q*23-3,y-30,6,43,'#ffd21e'); for(let i=0;i<8;i++) R(112+q*23-3,y-27+i*5,i%2?2:4,1,'#12006b'); } R(0,f,W,40,'#12006b'); mini(26,f-2,T,false,done); } },
   7:{ start(){ G.loops=[]; G.next=.5; G.k=0; G.cool=0; },
-    step(dt){ G.cool-=dt; const v=(96+G.got*3.4)*kid(), ny=fl()-52;
-      if(G.k<STEPS+9&&(G.next-=dt)<0) { G.next=(.66-G.got*.012)/kid(); let l=Math.floor(Math.random()*3); if(l===G.l1&&l===G.l2) l=(l+1)%3; G.l2=G.l1; G.l1=l; G.loops.push({l,y:44,k:G.k++}); }
+    step(dt){ G.cool-=dt; const v=(96+prog()*54)*kid(), ny=fl()-52;
+      if(G.k<need()+9&&(G.next-=dt)<0) { G.next=(.66-prog()*.19)/kid(); let l=Math.floor(Math.random()*3); if(l===G.l1&&l===G.l2) l=(l+1)%3; G.l2=G.l1; G.l1=l; G.loops.push({l,y:44,k:G.k++}); }
       for(const b of G.loops) { b.y+=v*dt; if(b.y>ny+19) { b.gone=1; if(hit()) return; } } G.loops=G.loops.filter(b=>!b.gone); },
     down(x){ if(G.cool>0) return; const l=x<62?0:x<118?1:2, ny=fl()-52, b=G.loops.filter(b=>b.l===l).sort((a,c)=>c.y-a.y)[0]; G.tap=[l,G.time];
-      if(b&&Math.abs(b.y-ny)<=18) { b.gone=1; G.loops=G.loops.filter(b=>!b.gone); G.pop.push({x:LX[l],y:ny,t:0}); note(523*2**(TUNE7[G.got%16]/12),0,.2,'triangle',.45); G.got++; if(G.got>=STEPS) win(); }
+      if(b&&Math.abs(b.y-ny)<=18) { b.gone=1; G.loops=G.loops.filter(b=>!b.gone); G.pop.push({x:LX[l],y:ny,t:0}); note(523*2**(TUNE7[G.got%16]/12),0,.2,'triangle',.45); G.got++; if(G.got>=need()) win(); }
       else { G.cool=.25; if(b&&b.y>ny-60||!b) hit(); } },
     key(k){ const l={1:0,2:1,3:2,ArrowLeft:0,ArrowDown:1,ArrowRight:2}[k]; if(l!==undefined) this.down(LX[l]); },
     draw(T,f){ const ny=f-52; for(let l=0;l<3;l++) { const on=G.tap&&G.tap[0]===l&&G.time-G.tap[1]<.12; R(LX[l]-23,42,47,f-42,'#12006b'); R(LX[l]-21,42,43,f-42,on?'#ffd0ea':'#fff6e6'); for(let y=42;y<ny;y+=8) R(LX[l],y,1,4,'#e3c9b0'); E(LX[l],ny,15,15,'#12006b'); E(LX[l],ny,13,13,'#ffffff'); E(LX[l],ny,9,9,'#ffd9ef'); }
       for(const b of G.loops) yarn(LX[b.l],Math.round(b.y),10,YC[b.l*2],b.y*.05);
-      const rows=Math.round(G.got/STEPS*22); for(let i=0;i<rows;i++) for(let a=0;a<150;a+=6) { R(15+a+(i%2)*2,f-29+i,3,1,i%10<5?'#ff2a9d':'#7a3be0'); R(18+a+(i%2)*2,f-29+i,3,1,i%10<5?'#ff7cc4':'#9d6bf5'); }
+      const rows=Math.round(prog()*22); for(let i=0;i<rows;i++) for(let a=0;a<150;a+=6) { R(15+a+(i%2)*2,f-29+i,3,1,i%10<5?'#ff2a9d':'#7a3be0'); R(18+a+(i%2)*2,f-29+i,3,1,i%10<5?'#ff7cc4':'#9d6bf5'); }
       R(4,f-33,172,5,'#12006b'); R(5,f-32,170,3,'#d59a4a'); E(173,f-31,5,5,'#12006b'); E(173,f-31,3,3,'#1fc24a');
-      for(let i=0;i<STEPS;i++) { R(46+i*8,29,6,6,'#12006b'); R(47+i*8,30,4,4,i<G.got?'#1fe000':'#fff'); } },
+      bar(prog()); },
     idle(T,f,done,talk){ cat(116,f-3,done?'grumpy':'smug',T,talk); if(done) pullover(116,f-3); else { yarn(70,f-9,9,YC[4]); for(const q of [0,1]) { L(58+q*24,f-30,72-q*4,f-8,'#12006b',4); L(59+q*24,f-29,73-q*4,f-8,'#d59a4a',2); } } mini(28,f-2,T,false,done); } },
   8:{ start(){ G.at=[0,1,2]; G.b=Math.floor(Math.random()*3); this.round(); },            // at[i]: where thimble i stands; the button is under thimble b
-    round(){ G.st='show'; G.wait=1.15; G.left=[5,7,9,11][G.got]; G.sw=null; G.pickd=-1; },
+    round(){ G.st='show'; G.wait=1.15; G.left=by([3,4,5,6,7])+G.got*2; G.sw=null; G.pickd=-1; },
     step(dt,s){ say(G.st==='pick'?s.hint[1]:G.st==='end'?(G.ok?'Точно там!':'Не беше там...'):s.hint[0]);
-      if(G.st==='show'||G.st==='end') { if((G.wait-=dt)<=0) { if(G.st==='show') G.st='mix'; else { if(G.ok) G.got++; if(G.got>=HIDES) return win(); this.round(); } } }
+      if(G.st==='show'||G.st==='end') { if((G.wait-=dt)<=0) { if(G.st==='show') G.st='mix'; else { if(G.ok) G.got++; if(G.got>=need()) return win(); this.round(); } } }
       else if(G.st==='mix') { if(!G.sw) { if(!G.left) { G.st='pick'; return; } G.left--; const a=Math.floor(Math.random()*3), c=(a+1+Math.floor(Math.random()*2))%3; G.sw=[a,c,0]; note(500,0,.09,'triangle',.25,800); }
-        G.sw[2]+=dt/([.38,.31,.27,.24][G.got]/kid()); if(G.sw[2]>=1) { const [a,c]=G.sw; [G.at[a],G.at[c]]=[G.at[c],G.at[a]]; G.sw=null; } } },
+        G.sw[2]+=dt/(Math.max(.27,.38-G.got*.045)/kid()); if(G.sw[2]>=1) { const [a,c]=G.sw; [G.at[a],G.at[c]]=[G.at[c],G.at[a]]; G.sw=null; } } },
     down(x,y){ if(G.st!=='pick'||y<40||y>this.y()+30) return; const p=x<62?0:x<118?1:2, i=G.at.indexOf(p); G.pickd=i; G.st='end'; G.wait=.95; G.ok=i===G.b; if(G.ok) good(LX[p],this.y(),G.got); else hit(); },
     key(k){ if(k>='1'&&k<='3') this.down(LX[k-1],this.y()); }, y(){ return Math.round(24+(fl()-120-24)*.72+22); },
     draw(T,f){ dog(124,f+42,T,false); mini(32,f-2,T,false); const y=this.y(); B(5,y-52,170,66,6,'#12006b'); B(7,y-50,166,62,5,'#c98a3c'); for(let i=0;i<5;i++) R(9,y-42+i*12,162,1,'#a86f2a');
       const pos=G.at.map(p=>[LX[p],y]); if(G.sw) { const [a,c,q]=G.sw, e=q*q*(3-2*q), A=LX[G.at[a]], C=LX[G.at[c]]; pos[a]=[A+(C-A)*e,y+Math.sin(q*3.14)*9]; pos[c]=[C+(A-C)*e,y-Math.sin(q*3.14)*9]; }
       [0,1,2].sort((a,c)=>pos[a][1]-pos[c][1]).forEach(i=>{ let up=0; if(G.st==='show'&&i===G.b) up=Math.min(1,G.wait/.25,(1.15-G.wait)/.2); if(G.st==='end'&&(i===G.pickd||i===G.b)) up=Math.min(1,(.95-G.wait)/.15); const [x,yy]=pos[i].map(Math.round);
         if(up>0&&i===G.b) button(x,yy-10); thimble(x,yy-Math.round(up*20)); });
-      for(let i=0;i<HIDES;i++) { E(136+i*11,33,4,4,'#12006b'); E(136+i*11,33,3,3,i<G.got?'#1fe000':'#fff'); } },
+      bar(prog()); },
     idle(T,f,done,talk){ dog(116,f-3,T,talk); mini(28,f-2,T,false,done); if(done) button(50,f-56,8); else { thimble(68,f-2); } } },
-  9:{ start(){ G.rolls=[]; G.w=58; G.cx=90; G.next=0; G.a=-1.57; G.fall=null; },
+  9:{ start(){ G.rolls=[]; G.w=G.full=by([66,62,58,52,46]); G.cx=90; G.next=0; G.a=-1.57; G.fall=null; },
     x(){ return 90+Math.sin(G.a)*56; },
-    step(dt){ if(G.fall) { G.fall.y+=170*dt; G.fall.x+=G.fall.v*dt; if(G.fall.y>H) G.fall=null; } if(G.next>0) { G.next-=dt; return; } G.a+=dt*(2.1+G.got*.1)*kid(); },
+    step(dt){ if(G.fall) { G.fall.y+=170*dt; G.fall.x+=G.fall.v*dt; if(G.fall.y>H) G.fall=null; } if(G.next>0) { G.next-=dt; return; } G.a+=dt*(2.1+prog()*1.2)*kid(); },
     down(){ if(G.next>0) return; const x=this.x(), d=x-G.cx, w=G.w-Math.abs(d), y=fl()-60-G.got*9; G.next=.3;
       if(w<9) { G.fall={x,y,w:G.w,v:d>0?40:-40}; if(hit()) return; G.w=Math.max(G.w,30); return; }
-      const neat=Math.abs(d)<=2; if(!neat) { G.fall={x:d>0?G.cx+G.w/2+d/2:G.cx-G.w/2+d/2,y,w:Math.abs(d),v:d>0?30:-30}; G.cx+=d/2; G.w=w; } else G.w=Math.min(58,G.w+3);
-      G.rolls.push([G.cx,G.w]); G.got++; good(G.cx,y,neat?G.got+6:G.got); G.a=G.got%2?1.57:-1.57; if(G.got>=ROLLS) win(); },
+      const neat=Math.abs(d)<=2; if(!neat) { G.fall={x:d>0?G.cx+G.w/2+d/2:G.cx-G.w/2+d/2,y,w:Math.abs(d),v:d>0?30:-30}; G.cx+=d/2; G.w=w; } else G.w=Math.min(G.full,G.w+3);
+      G.rolls.push([G.cx,G.w]); G.got++; good(G.cx,y,neat?G.got+6:G.got); G.a=G.got%2?1.57:-1.57; if(G.got>=need()) win(); },
     key(k){ if(k===' '||k==='Enter') this.down(); },
-    pile(f){ G.rolls.forEach(([x,w],i)=>roll(x,f-60-i*9,w,i)); },
+    pile(f,most=99){ G.rolls.slice(0,most).forEach(([x,w],i)=>roll(x,f-60-i*9,w,i)); },
     draw(T,f){ man(90,f+58,T,false,worn(false)); this.pile(f); const y=f-60-G.got*9-(G.next>0?0:7); if(!(G.next>0)) { roll(this.x(),y,G.w,G.got); L(this.x(),24,this.x(),y-9,'#12006b'); } if(G.fall) roll(G.fall.x,G.fall.y,Math.max(3,G.fall.w),Math.max(0,G.got-1));
-      for(let i=0;i<ROLLS;i++) { R(80+i*8,29,6,6,'#12006b'); R(81+i*8,30,4,4,i<G.got?'#1fe000':'#fff'); } },
-    idle(T,f,done,talk){ if(done) { man(90,f+58,T,talk,worn(false)); this.pile(f); } else { man(112,f-(H>315?26:0),T,talk,worn(true)); R(0,f,W,40,'#12006b'); for(let i=0;i<4;i++) roll(30+i%2*4,f-3-i*9,48,i); } } }
+      bar(prog()); },
+    idle(T,f,done,talk){ if(done) { man(90,f+58,T,talk,worn(false)); this.pile(f,10); } else { man(112,f-(H>315?26:0),T,talk,worn(true)); R(0,f,W,40,'#12006b'); for(let i=0;i<4;i++) roll(30+i%2*4,f-3-i*9,48,i); } } }
 };
 
-let G={}, pressed='', tries=0;
-const YARNS=15, STITCHES=8, LOOKS=3, ease=()=>Math.min(tries,4);     // how much is needed to win each level
+let G={}, pressed='', tries=0, lost=0, lv=1, shelf=0;     // lost: hearts lost on this level, failed tries included; shelf: the game open in the menu, 0 for all of them
+const ease=()=>Math.min(tries,4);
 const lift = (c,w,h) => { const o=g; g=c.getContext('2d'); w(); g=o; };              // draw into another canvas
 function begin(){
   phase='play'; last=performance.now(); const s=SCENES[n];
@@ -504,19 +549,21 @@ function begin(){
   note(523,0,.1); note(784,.1,.2);
 }
 function win(){
-  phase='won'; const s=SCENES[n], who=(s.lvl-1)%3; if(s.lvl===3) style=G.pick.slice(); last=performance.now()+450; line=s.won; typed=calm?line.length:0; t0=performance.now();
-  $('pick').hidden=true; $('say').hidden=false; $('tv').style.touchAction=''; $('next').textContent='Натисни екрана >>'; spell(); place();
+  phase='won'; const s=SCENES[n], who=(s.lvl-1)%3, had=prize(), k=lost?lost>1?1:2:3; if(s.lvl===3) style=G.pick.slice(); STARS[s.lvl-1][lv-1]=Math.max(k,STARS[s.lvl-1][lv-1]); save();
+  last=performance.now()+450; line=lv===1||lv===LEVELS?s.won:PRAISE[k]; const news=!had&&prize(); onward=lv<LEVELS&&!news;
+  $('stars').replaceChildren(...[1,2,3].map(i=>{ const c=star(i<=k); c.style.animationDelay=.2+i*.25+'s'; return c; })); $('stars').ariaLabel=k+' от 3 звезди'; $('acts').hidden=false; $('tv').classList.add('won'); typed=calm?line.length:0; t0=performance.now();
+  $('pick').hidden=true; $('say').hidden=false; $('tv').style.touchAction=''; $('next').textContent=onward?'Ниво '+(lv+1)+' >>':news?'Награда! >>':'Към игрите >>'; spell(); place();
   [523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.1,i===5?.5:.11,'square',.22)); if(who===0) setTimeout(meow,750); if(who===1) { bark(.8); bark(1.05); }
 }
 function hit(){                               // a mistake costs a heart; true when it was the last one
-  G.hp--; G.hurt=.35; note(200,0,.2,'sawtooth',.2,90); if(G.hp>0) return false;
+  G.hp--; lost++; G.hurt=.35; note(200,0,.2,'sawtooth',.2,90); if(G.hp>0) return false;
   tries++; phase='intro'; last=performance.now()+450; line=SCENES[n].lost; typed=calm?line.length:0; t0=performance.now();
   $('pick').hidden=true; $('say').hidden=false; $('tv').style.touchAction=''; $('next').textContent='Пробвай пак >>'; spell(); place(); [392,349,311,262].forEach((f,i)=>note(f,.2+i*.16,.16,'square',.2)); return true;
 }
-function reveal(){                            // level 3: he models a look for a moment, then she repeats it from memory; the last look is hers to invent
+function reveal(){                            // game 3: he models a look for a moment, then she repeats it from memory; the last look is hers to invent
   G.pick=[]; G.wait=0; $('pick').hidden=true;
-  if (G.round>=LOOKS) { G.goal=null; note(784,0,.1); note(1047,.1,.25); return choices(); }
-  G.goal=G.goal.map(v=>(v+1+Math.floor(Math.random()*3))%4); G.show=[2.2,1.5,1][G.round]+ease()*.4; $('next').textContent=SCENES[n].memo; [660,880].forEach((f,i)=>note(f,i*.1,.12));
+  if (G.round>=need()) { G.goal=null; note(784,0,.1); note(1047,.1,.25); return choices(); }
+  G.goal=G.goal.map(v=>(v+1+Math.floor(Math.random()*3))%4); G.show=Math.max(.8,2.2/pace()-G.round*.55)+ease()*.4; $('next').textContent=SCENES[n].memo; [660,880].forEach((f,i)=>note(f,i*.1,.12));
 }
 const shuffled = a => { for(let i=a.length;i-->1;){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function choices(){
@@ -532,10 +579,10 @@ function choose(i){
   G.pick.push(i); note(660+G.pick.length*150,0,.1); note(990+G.pick.length*150,.08,.2); G.pop.push({x:108,y:H-120,t:0});
   if (G.pick.length<3) choices(); else if (G.goal) { G.round++; G.wait=.8; $('pick').hidden=true; $('next').textContent='Точно така!'; } else win();
 }
-const SPOT=[48,126,84,60,116,72,130,96], spotX=()=>SPOT[G.got]+(G.got>3?Math.sin(G.time*1.4)*8:0), reach=()=>10-G.got*.28+ease()*2, tipX=()=>90+58*Math.sin(G.a);   // from the fifth stitch the target moves
+const SPOT=[48,126,84,60,116,72,130,96,54,108,66,122], spotX=()=>SPOT[G.got]+(G.got>=by([99,5,4,2,0])?Math.sin(G.time*1.4)*8:0), reach=()=>by([12,11,10,9.4,8.8])-prog()*2.2+ease()*2, tipX=()=>90+58*Math.sin(G.a);   // from some stitch on the target moves
 function stitch(){
-  if (G.stab>0||G.got>=STITCHES) return; G.stab=.4; const z=spotX();
-  if (Math.abs(tipX()-z)<=reach()+1) { G.sewn.push(z); G.pop.push({x:z,y:clothY(),t:0}); G.got++; note(330,0,.05,'square',.3); note(880+G.got*80,.05,.15); if(G.got===STITCHES) G.wait=.55; }
+  if (G.stab>0||G.got>=need()) return; G.stab=.4; const z=spotX();
+  if (Math.abs(tipX()-z)<=reach()+1) { G.sewn.push(z); G.pop.push({x:z,y:clothY(),t:0}); G.got++; note(330,0,.05,'square',.3); note(880+G.got*80,.05,.15); if(G.got===need()) G.wait=.55; }
   else hit();
 }
 const steer = e => { if(phase!=='play') return; const r=$('tv').getBoundingClientRect(); G.tx=Math.max(24,Math.min(156,(e.clientX-r.left)/r.width*W)); };
@@ -543,16 +590,16 @@ const clothY = () => Math.round((34+H-33-112)/2)+10, catX = T => 90+Math.sin(T*1
 function step(dt, T){                         // moves the game on by dt seconds
   const s=SCENES[n], f=H-33; G.pop.forEach(p=>p.t+=dt); G.pop=G.pop.filter(p=>p.t<.6); G.time+=dt; G.hurt-=dt; if(GAME[s.lvl]) return GAME[s.lvl].step(dt,s);
   if (s.lvl===1) {
-    const d=G.tx-G.x, m=270*dt, k=1-ease()*.09; G.v=Math.abs(d)>2; G.x+=Math.max(-m,Math.min(m,d));
+    const d=G.tx-G.x, m=270*dt, k=pace()*(1-ease()*.09), sway=by([0,0,0,9,12]); G.v=Math.abs(d)>2; G.x+=Math.max(-m,Math.min(m,d));
     if ((G.next-=dt)<0) {                     // she can always reach the next ball in time; a mug never follows a mug
-      G.next=(.78-G.got*.018)/k; const cup=!G.cup&&G.k>1&&Math.random()<.42; G.cup=cup; G.k=(G.k||0)+1;
-      G.balls.push({x:Math.max(28,Math.min(152,catX(T)+(G.k%2?16:-16))),y:112,cup,c:YC[G.k%5]}); note(cup?900:500,0,.12,'triangle',.25,cup?500:260); }
-    for (const b of G.balls) { b.y+=H*(.32+G.got*.015)*k*dt; const by=f-35;
+      G.next=(.78-prog()*.27)/k; const cup=!G.cup&&G.k>1&&Math.random()<by([.22,.36,.42,.46,.5]); G.cup=cup; G.k=(G.k||0)+1;
+      G.balls.push({x:Math.max(28,Math.min(152,catX(T)+(G.k%2?16:-16))),y:112,cup,c:YC[G.k%5]}); const b=G.balls.at(-1); b.x0=b.x; note(cup?900:500,0,.12,'triangle',.25,cup?500:260); }
+    for (const b of G.balls) { b.y+=H*(.32+prog()*.22)*k*dt; b.x=b.x0+Math.sin((b.y-112)*.05)*sway; const by=f-35;
       if (!b.done && b.y>by-5 && b.y<by+12 && Math.abs(b.x-G.x)<24) { b.done=1; if(b.cup) { if(hit()) return; } else { G.got++; G.pop.push({x:b.x,y:by-8,t:0}); note(700+G.got*45,0,.08); note(1050+G.got*45,.07,.14); } }
       else if (!b.done && b.y>=f-4) { b.done=1; if(b.cup) note(2400,0,.09,'square',.1); else if(hit()) return; } }
-    G.balls=G.balls.filter(b=>!b.done); if(G.got>=YARNS) return win(); $('next').textContent=s.hint[Math.floor(G.time/2.5)%2];
+    G.balls=G.balls.filter(b=>!b.done); if(G.got>=need()) return win(); $('next').textContent=s.hint[Math.floor(G.time/2.5)%2];
   }
-  if (s.lvl===2) { if(G.stab>0) G.stab-=dt; else if(G.got<STITCHES) G.a+=dt*(1.6+G.got*.09)*(1-ease()*.08); if(G.wait>0&&(G.wait-=dt)<=0) return win(); }
+  if (s.lvl===2) { if(G.stab>0) G.stab-=dt; else if(G.got<need()) G.a+=dt*(1.6+prog()*.7)*pace()*(1-ease()*.08); if(G.wait>0&&(G.wait-=dt)<=0) return win(); }
   if (s.lvl===3) { if(G.show>0&&(G.show-=dt)<=0) choices(); if(G.wait>0&&(G.wait-=dt)<=0) reveal(); }
 }
 function drawGame(s, T, floor){
@@ -564,7 +611,7 @@ function drawGame(s, T, floor){
     const x=Math.round(catX(T));
     g.save(); g.beginPath(); g.rect(0,24,W,92); g.clip(); cat(x,168,'smug',T,false,false); g.restore();
     R(0,113,W,16,'#12006b'); R(0,115,W,12,'#c98a3c'); R(0,115,W,2,'#ffd98a'); for(const q of [-1,1]) { E(x+q*16,115,9,6,K); E(x+q*16,115,7,4,WH); }
-    for (let i=0;i<YARNS;i++) i<G.got ? yarn(13+i*11,121,3,YC[i%5]) : (E(13+i*11,121,4,4,'#12006b'),E(13+i*11,121,3,3,'#8a5a20'));
+    for (let i=0;i<need();i++) { const q=Math.round(90+(i-(need()-1)/2)*Math.min(11,160/need())); i<G.got ? yarn(q,121,3,YC[i%5]) : (E(q,121,4,4,'#12006b'),E(q,121,3,3,'#8a5a20')); }
     for (const b of G.balls) { if(b.cup) { mug(Math.round(b.x),Math.round(b.y)); continue; } L(b.x,129,b.x,b.y-8,b.c); yarn(Math.round(b.x),Math.round(b.y),8,b.c,b.y*.06); }
     const m=Math.round(G.x); mini(m,floor-2,T,G.v); basket(m,floor-31);
   }
@@ -573,14 +620,14 @@ function drawGame(s, T, floor){
     dog(124,floor+42,T,false); mini(32,floor-2,T,G.stab>0);
     const y=clothY(), w=reach(), z=spotX(); B(12,y-34,156,68,6,'#12006b'); BP(14,y-32,152,64,5,(a,c)=>a%12<1||c%12<1?'#5a9be8':'#3f7fd6'); R(14,y-17,152,34,'#12006b'); BP(14,y-15,152,30,0,(a,c)=>c<3||c>26?'#c23a08':(a+c)%6<1?'#ff8a55':LEAD);
     P([[28,y],[48,y-6],[68,y-2],[90,y-7],[112,y-1],[134,y-6],[154,y],[132,y+5],[110,y+2],[88,y+7],[66,y+3],[46,y+6]],'#12006b');
-    if (G.got<STITCHES) { const c=Math.floor(T*3)%2?'#1fe000':'#7dff5e'; R(z-w,y-30,2*w+1,4,c); R(z-w,y+27,2*w+1,4,c); R(z-w,y-30,3,61,c); R(z+w-2,y-30,3,61,c); }
+    if (G.got<need()) { const c=Math.floor(T*3)%2?'#1fe000':'#7dff5e'; R(z-w,y-30,2*w+1,4,c); R(z-w,y+27,2*w+1,4,c); R(z-w,y-30,3,61,c); R(z+w-2,y-30,3,61,c); }
     for (let i=0;i<G.got;i++) for (const q of [-1,1]) L(G.sewn[i]-5,y-q*9,G.sewn[i]+5,y+q*9,'#fff',3);
     const x=Math.round(tipX()), tip=y-(G.stab>.12?-4:16);
     L(x,24,x,tip-34,'#ff2a4d',2); P([[x-4,tip-36],[x+5,tip-36],[x+4,tip-12],[x+1,tip+2],[x,tip+2],[x-3,tip-12]],'#12006b'); P([[x-2,tip-34],[x+3,tip-34],[x+2,tip-12],[x+1,tip-1],[x-1,tip-12]],'#eef2ff'); R(x,tip-32,1,7,'#12006b');
   }
   if (s.lvl===3) {
     if (!on) { man(112,floor-(done||H>315?26:0),T,talk,done?outfit():UGLY); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,done); return; }
-    man(110,floor-34,T,false,G.show>0?outfit(G.goal):outfit()); if(G.goal) for(let i=0;i<LOOKS;i++) { E(150+i*10,33,4,4,'#12006b'); E(150+i*10,33,3,3,i<G.round?'#1fe000':'#fff'); }
+    man(110,floor-34,T,false,G.show>0?outfit(G.goal):outfit()); if(G.goal) bar(G.round/need());
     if(G.show>0) for(let i=0;i<8;i++) spark(110+Math.cos(i*.785+T)*66,floor-105+Math.sin(i*.785+T)*52,3,'#fff'); R(0,floor,W,40,'#12006b'); mini(26,floor-2,T,false,false);
     L(37,floor-24,37,floor-12,'#ffee00',3); for(let i=0;i<4;i++) R(37,floor-23+i*3,2,1,'#12006b');
   }
@@ -588,6 +635,34 @@ function drawGame(s, T, floor){
   if (on) { for(let i=0;i<Math.max(3,G.hp);i++) { heart(5+i*11,(s.lvl===1?134:29),'#12006b'); heart(4+i*11,(s.lvl===1?133:28),i<G.hp?'#ff2a4d':'#fff'); } if(G.hurt>0) for(const q of [[0,24,W,4],[0,floor,W,4],[0,24,4,H],[W-4,24,4,H]]) R(...q,'#e6001f'); }
   for (const p of G.pop||[]) for (let i=0;i<6;i++) spark(p.x+Math.cos(i*1.05)*p.t*50,p.y+Math.sin(i*1.05)*p.t*50,2,i%2?'#fff':'#ffee00');
 }
+
+/* ---------- progress: stars won in every level, kept on this device ---------- */
+const KEY='superoferta-stars', GAMES=SCENES.filter(s=>s.lvl), MENU=SCENES.findIndex(s=>s.id==='menu'), PRIZE=SCENES.findIndex(s=>s.id==='win');
+let STARS=GAMES.map(()=>Array(LEVELS).fill(0)), onward=false;
+try { const o=JSON.parse(localStorage.getItem(KEY)); if(o) { STARS=STARS.map((a,i)=>a.map((_,j)=>Math.max(0,Math.min(3,o.stars?.[i]?.[j]|0)))); if(Array.isArray(o.style)&&o.style.length===3&&o.style.every(v=>[0,1,2,3].includes(v))) style=o.style; } } catch(e) {}
+function save(){ try { localStorage.setItem(KEY,JSON.stringify({stars:STARS,style})); } catch(e) {} }          // private windows may refuse; the game still works
+const total = a => a.reduce((x,y)=>x+y,0), prize = () => STARS.every(a=>a[0]>0);      // level 1 of every game opens the prize
+const art = (w,h,cls,f) => { const c=document.createElement('canvas'); c.width=w; c.height=h; c.className=cls; lift(c,f); return c; };
+const star = on => art(13,13,'star',()=>{ const p=(x,y,c)=>['00000100000','00001110000','00001110000','11111111111','01111111110','00111111100','00011111000','00111111100','00111011100','01110001110','01100000110'].forEach((r,j)=>[...r].forEach((b,i)=>+b&&R(x+i,y+j,1,1,c)));
+  for(const [x,y] of [[0,1],[2,1],[1,0],[1,2],[0,0],[2,2],[0,2],[2,0]]) p(x,y,'#12006b'); p(1,1,on?'#ffc400':'#fff'); if(on) R(5,4,2,2,'#fff6b0'); });
+const ICON=[null,
+  ()=>{ yarn(13,8,6,YC[0]); yarn(30,7,5,YC[1]); basket(22,11); },
+  ()=>{ lead(0,16,42,13,7); for(let i=0;i<4;i++) L(9+i*7,16,13+i*7,25,'#12006b',2); L(38,2,27,16,'#12006b',4); L(39,3,28,16,'#eef2ff',2); },
+  ()=>{ P([[8,3],[17,1],[27,1],[36,3],[44,14],[36,18],[34,15],[34,30],[10,30],[10,15],[8,18],[0,14]],INK); BP(12,4,20,25,0,(a,b)=>PAT[1][1]('#ff4fa3')(a,b)); P([[9,5],[12,4],[12,13],[7,16],[3,13]],'#ff4fa3'); P([[35,5],[32,4],[32,13],[37,16],[41,13]],'#ff4fa3'); E(22,2,5,3,INK); },
+  ()=>kitty(22,17,'happy'),
+  ()=>{ for(let i=0;i<5;i++) R(1+i*9,9,5,2,'#2f7bff'); g.save(); g.translate(22,15); g.rotate(1.57); g.translate(0,-3); scissors(0,0,3); g.restore(); },
+  ()=>{ B(1,6,42,17,4,'#12006b'); R(9,8,32,13,'#ffd21e'); for(let i=0;i<8;i++) R(11+i*4,8,1,i%2?4:8,'#12006b'); B(2,4,9,21,3,'#e6001f'); },
+  ()=>{ for(const q of [-1,1]) { L(22+q*17,2,22-q*12,27,'#12006b',4); L(23+q*17,3,23-q*12,26,'#d59a4a',2); } yarn(22,17,10,YC[4]); },
+  ()=>{ g.save(); g.translate(14,29); g.scale(.72,.72); thimble(0,0); g.restore(); button(34,20,8); },
+  ()=>{ for(let i=0;i<3;i++) roll(22+(i%2?3:-2),28-i*9,36-i*3,i); }];
+function menu(){                              // all nine games, or the five levels of the open one
+  const el=(t,...k)=>{ const e=document.createElement(t); e.append(...k); if(t==='button') e.type='button'; return e; }, s=GAMES[shelf-1], left=STARS.filter(a=>!a[0]).length, box=el('div');
+  box.id=s?'levels':'games'; box.append(...(s?STARS[shelf-1].map((k,i,a)=>{ const b=el('button','Ниво '+(i+1)), open=!i||a[i-1]>0, r=el('span'); b.dataset.level=i+1; b.disabled=!open; b.ariaLabel='Ниво '+(i+1)+(open?', '+k+' от 3 звезди':', заключено'); r.append(...(open?[1,2,3].map(j=>star(j<=k)):['Заключено'])); if(!open) r.style.fontSize='.7em'; b.append(r); return b; })
+    :GAMES.map((q,i)=>{ const k=total(STARS[i]), b=el('button',art(44,30,'ic',ICON[i+1]),el('span',q.name),el('span',star(k>0),k+'/'+LEVELS*3)); b.dataset.game=i+1; b.className=STARS[i][0]?'done':''; b.ariaLabel=q.name+', '+k+' от '+LEVELS*3+' звезди'; return b; })));
+  $('menu').replaceChildren(el('p',s?'Без грешка – 3 звезди, една грешка – 2, повече – 1.':prize()?'Наградата те чака! А можеш и да събираш още звезди: '+total(STARS.flat())+'/'+GAMES.length*LEVELS*3:'Избери игра! Мини ниво 1 на всяка и ще получиш наградата.'),box);
+  $('top').textContent=s?s.name.toUpperCase():'ИГРИЧКИ'; $('next').textContent=s?'<< Всички игри':left?(left===1?'Остава 1 игра':'Остават '+left+' игри'):'Към наградата >>'; $('next').classList.toggle('still',!s&&left>0); $('home').hidden=!s;
+}
+function visit(i,l,open=0){ last=performance.now(); shelf=open; wake(); show(i,l); sound(SCENES[n]); }
 
 /* ---------- flow: one tap, one scene ---------- */
 let appY=140, giftY=150, tight=false, last=-1e3;
@@ -600,35 +675,40 @@ function place(){
   if (s.who==='both') $('promo').style.top=Math.max(top+3,H-36-140-42)*u+'px';
   if (s.id==='gift'){ const a=($('v').offsetTop+$('v').firstElementChild.offsetHeight)/u, b=($('v').offsetTop+$('vt').offsetTop)/u; tight=b-a<150; giftY=Math.round((a+b)/2-(tight?0:14)); }   // short phones: machine beside the logo
 }
-function show(i){
-  n=i; tries=0; G={}; const s=SCENES[n], same=n&&SCENES[n-1].text===s.text; t0=performance.now(); line=s.text; phase=s.id==='game'?'intro':''; typed=same||calm?line.length:0;
-  $('say').hidden=s.id==='gift'; $('say').className=s.id==='app'?'box':s.id==='fine'?'box fine':''; $('say').style.setProperty('--tail',s.who==='both'?'24%':s.id==='game'?'60%':'50%');
-  $('top').textContent=s.lvl?'НИВО '+s.lvl+'/9':'ТЕЛЕШОП!'; $('badge').hidden=s.id!=='app'; $('name').hidden=s.id!=='app'; $('name').textContent=s.name||'';
+function show(i,l=1){
+  n=i; lv=l; tries=0; lost=0; G={}; const s=SCENES[n], same=n&&SCENES[n-1].text===s.text; t0=performance.now(); line=lv>1?s.more[lv-2]:s.text; phase=s.id==='game'?'intro':''; typed=same||calm?line.length:0;
+  $('stars').replaceChildren(); $('acts').hidden=true; $('tv').classList.remove('won'); $('next').classList.remove('still'); $('menu').hidden=s.id!=='menu'; $('home').hidden=!s.lvl&&!total(STARS.flat()); $('home').textContent=s.id==='game'||s.id==='menu'?'<<':'ИГРИ';
+  $('say').hidden=s.id==='gift'||s.id==='menu'; $('say').className=s.id==='app'?'box':s.id==='fine'?'box fine':''; $('say').style.setProperty('--tail',s.who==='both'?'24%':s.id==='game'?'60%':'50%');
+  $('top').textContent=s.lvl?'НИВО '+lv+'/'+LEVELS:'ТЕЛЕШОП!'; $('badge').hidden=s.id!=='app'; $('name').hidden=s.id!=='app'; $('name').textContent=s.name||'';
   $('pick').hidden=true; $('tv').style.touchAction=''; $('promo').hidden=n!==0; $('v').hidden=s.id!=='gift'; if(s.id==='gift') $('vt').textContent=s.text;
-  $('next').textContent=n===SCENES.length-1?'Отначало':phase?'Старт >>':'Натисни екрана >>'; spell(); place();
+  $('next').textContent=n===SCENES.length-1?'Отначало':phase?'Старт >>':'Натисни екрана >>'; if(s.id==='menu') menu(); spell(); place();
 }
-function spell(){ const i=document.createElement('i'); i.textContent=line.slice(typed); $('say').replaceChildren(line.slice(0,typed),i); }
+function spell(){ const i=document.createElement('i'); i.textContent=line.slice(typed); $('txt').replaceChildren(line.slice(0,typed),i); }
 function go(){ const now=performance.now(); if(now-last<350)return; last=now; wake(); show(n+1); sound(SCENES[n]); }
-const forward = () => { if(performance.now()-last<350) return; if(phase==='intro'){ wake(); begin(); } else if(phase!=='play') go(); };
+const forward = () => { if(performance.now()-last<350) return; if(phase==='intro'){ wake(); begin(); } else if(phase==='won') onward?visit(n,lv+1):visit(MENU); else if(phase!=='play'&&n!==MENU) go(); };
 function party(){ wake(); note(1200,0,.08,'square',.2); note(1800,.08,.3,'square',.2); bits.forEach((b,i)=>b.o+=i*31%90); }
 
 document.addEventListener('click',e=>{
   if (e.target===$('mute')){ muted=!muted; wake(); if(ac) out.gain.value=muted?0:.5; $('mute').textContent=muted?'НЯМО':'ЗВУК'; $('mute').setAttribute('aria-pressed',muted); return; }
   const b=e.target.closest?.('#pick button'), was=pressed; pressed='';
   if (b) { if(performance.now()-last>250) { last=performance.now(); choose(+b.dataset.i); } return; }
+  if (e.target===$('home')) return visit(MENU,1,SCENES[n].lvl||0);                  // from a level to its game, from a game to all of them
   if (phase==='play' && SCENES[n].lvl===2 && e.detail===0) return stitch();           // keyboard press on the button
   if (phase==='play' || was==='play') return;                                       // the tap that ends a level does not also skip its ending
+  const d=e.target.closest?.('button')?.dataset||{};
+  if (d.act||n===MENU) { if(performance.now()-last<250) return;
+    if(d.act==='again') { visit(n,lv); begin(); } else if(d.act) visit(MENU,1,SCENES[n].lvl); else if(d.game) visit(MENU,1,+d.game); else if(d.level) visit(MENU+shelf,+d.level); else if(e.target===$('next')) shelf?visit(MENU):prize()&&visit(PRIZE); return; }
   if (n<SCENES.length-1) return forward();
   if (e.target===$('next')){ last=performance.now(); show(0); sound(SCENES[0]); } else party();
 });
-document.addEventListener('pointerdown',e=>{ pressed=phase; if(e.target===$('mute')) return; steer(e); if(phase!=='play') return; if(SCENES[n].lvl===2) stitch();
+document.addEventListener('pointerdown',e=>{ pressed=phase; if(e.target===$('mute')||e.target===$('home')) return; steer(e); if(phase!=='play') return; if(SCENES[n].lvl===2) stitch();
   const q=$('tv').getBoundingClientRect(); GAME[SCENES[n].lvl]?.down?.((e.clientX-q.left)/q.width*W,(e.clientY-q.top)/q.height*H); });
 for (const t of ['pointerup','pointercancel']) document.addEventListener(t,()=>{ if(phase==='play') GAME[SCENES[n].lvl]?.up?.(); });
-document.addEventListener('contextmenu',e=>{ if(phase==='play') e.preventDefault(); });          // a long press is part of level 6
+document.addEventListener('contextmenu',e=>{ if(phase==='play') e.preventDefault(); });          // a long press is part of game 6
 document.addEventListener('keyup',e=>{ if(phase==='play'&&e.key===' ') GAME[SCENES[n].lvl]?.up?.(); });
 document.addEventListener('pointermove',steer);
 document.addEventListener('keydown',e=>{ if(phase==='play'){ const l=SCENES[n].lvl, m=GAME[l];
-    if(m) { if(/^([1-9 ]|Enter|Arrow.*)$/.test(e.key)&&e.target!==$('mute')) { e.preventDefault(); if(l===5||!e.repeat) m.key?m.key(e.key):e.key===' '&&m.down(); } return; }
+    if(m) { if(/^([1-9 ]|Enter|Arrow.*)$/.test(e.key)&&e.target!==$('mute')&&e.target!==$('home')) { e.preventDefault(); if(l===5||!e.repeat) m.key?m.key(e.key):e.key===' '&&m.down(); } return; }
     if(l===1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')) { e.preventDefault(); G.tx=Math.max(24,Math.min(156,G.tx+(e.key==='ArrowLeft'?-22:22))); }
     if(l===2&&(e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'&&!e.repeat) { e.preventDefault(); stitch(); } return; } if((e.key==='ArrowRight'||e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){ e.preventDefault(); if(n<SCENES.length-1) forward(); } });
 document.addEventListener('visibilitychange',()=>{ if(ac) document.hidden?ac.suspend():ac.resume(); });
@@ -641,8 +721,8 @@ function tick(now){
   if(s.id==='app') $('badge').textContent=Math.min(99,1+Math.floor((now-t0)/60))+(now-t0>5900?'+':'');
   draw(now);
 }
-const jump=/^#scene-(\d+)$/.exec(location.hash);    // #scene-5 opens a scene directly, for checking
-show(jump?Math.min(SCENES.length,Math.max(1,jump[1]))-1:0); requestAnimationFrame(tick);
+const jump=/^#scene-(\d+)(?:-([1-5]))?$/.exec(location.hash);    // #scene-5 opens a scene directly, #scene-9-3 a game at level 3, for checking
+show(jump?Math.min(SCENES.length,Math.max(1,jump[1]))-1:0,SCENES[(jump?.[1]|0)-1]?.lvl&&jump[2]?+jump[2]:1); requestAnimationFrame(tick);
 document.fonts?.ready.then(place);
 }
 </script>
